@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Valid MCP on the wire, missing in the prompt — Kenny Wang</title>
-  <meta name="description" content="An empirical audit of how Claude Code, OpenAI Codex, Google Gemini CLI, and Google Antigravity assemble MCP server instructions, skills, and plugin catalogs across 1,377 session transcripts.">
+  <meta name="description" content="An empirical audit of how Claude Code, OpenAI Codex, Google Gemini CLI, and Google Antigravity assemble MCP server instructions, skills, and plugin catalogs across client probes, source inspection, and 1,377 session transcripts.">
   <meta property="og:title" content="Valid MCP on the wire, missing in the prompt">
-  <meta property="og:description" content="Five client modes, one MCP server, and 1,377 local session transcripts: from 13x per-tool catalog duplication to 0-for-424 silent dead-lettering.">
+  <meta property="og:description" content="Five client modes, one MCP server, and 1,377 local session transcripts: from 13x per-tool catalog duplication to 0-for-114 silent dead-lettering.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://cirwel.github.io/mcp-last-mile.html">
   <link rel="canonical" href="https://cirwel.github.io/mcp-last-mile.html">
@@ -138,7 +138,8 @@
     h2 { font: 400 34px/1.2 var(--display); letter-spacing: -.02em; margin: 8px 0 0; }
     .table-wrap { overflow-x: auto; margin: 24px 0 26px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
     table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.45; min-width: 640px; }
-    th { text-align: left; font: 500 10.5px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--stone); padding: 11px 14px 10px 0; border-bottom: 1px solid var(--sepia); vertical-align: bottom; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    th { text-align: left; font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--stone); padding: 11px 14px 10px 0; border-bottom: 1px solid var(--sepia); vertical-align: bottom; }
     td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--sepia); vertical-align: top; }
     tr:last-child td { border-bottom: 0; }
     th:last-child, td:last-child { padding-right: 0; }
@@ -162,6 +163,8 @@
       nav, #impression { display: none !important; }
       h1 { font-size: 32pt; }
       section { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 9.5pt; }
     }
   </style>
 </head>
@@ -170,13 +173,13 @@
   <div class="shell">
     <div class="masthead">
       <a href="./#studies">Kenny Wang / Research</a>
-      <button id="impression" type="button"><span data-impression-state>AUTO</span> ◐</button>
+      <button id="impression" type="button" aria-label="Impression follows your system. Change to day."><span data-impression-state>AUTO</span> <span aria-hidden="true">◐</span></button>
     </div>
     <header>
       <p class="label">Field audit · November 28, 2026</p>
       <h1>Valid MCP on the wire,<br> missing in the prompt.</h1>
-      <p class="lead">What an MCP server or plugin declares in its handshake is not what reaches the model. Across five coding-agent client modes and 1,377 local session transcripts, prompt assembly silently drops, repeats, or dead-letters instructions and skills that look healthy on the wire.</p>
-      <p>The Model Context Protocol gives <code>InitializeResult</code> an <code>instructions</code> field so a server can tell the model how its tools fit together before the first call. Server authors write those instructions once, verify the JSON-RPC handshake, and assume compliant clients deliver them. Auditing Claude Code, OpenAI Codex, Google Gemini CLI, and Google Antigravity against the same MCP server (<a href="https://github.com/CIRWEL/unitares">UNITARES</a>, which returns a 1,394-character <code>instructions</code> block and 13 progressive tools) and installed plugins showed five different prompt realities—from 13× per-tool duplication to 0-for-424 silent dead-lettering.</p>
+      <p class="lead">What an MCP server or plugin declares in its handshake is not what reaches the model. Combining captured client probes, source inspection, and 1,377 local session transcripts across five client modes shows prompt assembly silently dropping, repeating, or dead-lettering instructions and skills that look healthy on the wire.</p>
+      <p>The Model Context Protocol gives <code>InitializeResult</code> an <code>instructions</code> field so a server can tell the model how its tools fit together before the first call. Server authors write those instructions once, verify the JSON-RPC handshake, and assume compliant clients deliver them. Auditing Claude Code, OpenAI Codex, Google Gemini CLI, and Google Antigravity against the same MCP server (<a href="https://github.com/CIRWEL/unitares">UNITARES</a>, which returns a 1,394-character <code>instructions</code> block and 13 progressive tools) and installed plugins—using captured request traces and source inspection for Codex and Gemini CLI alongside 953 Claude Code and 424 Antigravity session transcripts—showed five different prompt realities, from 13× per-tool duplication to 0-for-114 silent dead-lettering.</p>
       <nav aria-label="Note sections">
         <a href="#instructions">Five prompt realities</a>
         <a href="#catalogs">Skills &amp; plugins</a>
@@ -193,8 +196,9 @@
         </div>
         <p>Every client below completed a valid MCP <code>initialize</code> and <code>tools/list</code> exchange. The divergence happened inside each client’s prompt builder:</p>
 
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-label="Prompt delivery across five client modes" tabindex="0">
           <table>
+            <caption class="sr-only">How five MCP client modes deliver a 1,394-character initialize.instructions block</caption>
             <thead>
               <tr>
                 <th scope="col">Client / mode</th>
@@ -214,34 +218,34 @@
                 <td><strong>Codex CLI — function tools</strong><br><span class="num">0.157.1</span></td>
                 <td>Tool-search description</td>
                 <td class="num">Yes (1×)</td>
-                <td>Included once in namespace search metadata (<a href="https://github.com/stella/stella/blob/main/apps/api/src/mcp/README.md#L373-L385">captured request trace</a>).</td>
+                <td>Included once in namespace search metadata (<a href="https://github.com/stella/stella/blob/main/apps/api/src/mcp/README.md#L373-L385">captured request trace</a> on 0.157.1).</td>
               </tr>
               <tr>
                 <td><strong>Codex — Code Mode</strong><br><span class="num">0.172.0 · main @ 065e18b</span></td>
                 <td>Prepended to every <code>ALL_TOOLS[i].description</code></td>
                 <td class="num">Yes (13×)</td>
-                <td>16,728 extra repeated characters across 13 tools; keyword search matches entire namespace (<a href="https://github.com/openai/codex/issues/64526">openai/codex#64526</a>).</td>
+                <td>16,728 extra repeated characters across 13 tools in the Code Mode collector; keyword search matches entire namespace (<a href="https://github.com/openai/codex/issues/64526">openai/codex#64526</a>).</td>
               </tr>
               <tr>
                 <td><strong>Gemini CLI</strong><br><span class="num">main @ 60f8082</span></td>
                 <td>Tier 2 <code>projectMemory</code> (<code>history[0]</code>)</td>
                 <td class="num">No (0×)</td>
-                <td>Async startup bakes <code>history[0]</code> before MCP connects; <code>refreshMcpContext()</code> updates Tier 1 only (<a href="https://github.com/google-gemini/gemini-cli/issues/30522">#30522</a>, fix <a href="https://github.com/google-gemini/gemini-cli/pull/30524">#30524</a>).</td>
+                <td>Async startup bakes <code>history[0]</code> before MCP connects, and <code>/mcp refresh</code> updates Tier 1 only (<a href="https://github.com/google-gemini/gemini-cli/issues/30522">#30522</a>, fix <a href="https://github.com/google-gemini/gemini-cli/pull/30524">#30524</a>).</td>
               </tr>
               <tr>
                 <td><strong>Google Antigravity</strong><br><span class="num">agy 1.5.19 / App 2.36.0</span></td>
                 <td><code>&lt;appDataDir&gt;/mcp/&lt;server&gt;/instructions.md</code></td>
-                <td class="num">No (0 / 424)</td>
-                <td>418 <code>&lt;tool&gt;.json</code> reads vs. 0 <code>instructions.md</code> reads across 424 sessions (<a href="https://github.com/google-antigravity/antigravity-cli/issues/2005">antigravity-cli#2005</a>).</td>
+                <td class="num">No (0 / 114)</td>
+                <td>0 <code>instructions.md</code> reads vs. 418 <code>&lt;tool&gt;.json</code> reads across 114 MCP-calling sessions (424 total; <a href="https://github.com/google-antigravity/antigravity-cli/issues/2005">antigravity-cli#2005</a>).</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <ol>
-          <li><strong>Codex Code Mode (13× catalog duplication).</strong> When Codex builds its Code Mode runtime catalog (<code>codex-rs/tools/src/code_mode.rs</code>), it prepends the server’s namespace instructions to every nested tool description even though the <code>exec</code> prompt renderer already handles namespace text (<a href="https://github.com/openai/codex/issues/64526">openai/codex#64526</a>). Zero of the 13 descriptions returned by <code>tools/list</code> carried the 1,394-character introduction; all 13 runtime entries in Code Mode did.</li>
-          <li><strong>Gemini CLI (silent drop in interactive mode).</strong> Gemini CLI documents that MCP server instructions are appended to <code>systemInstruction</code>. On <code>main</code>, <code>Config.initialize()</code> launches <code>startConfiguredMcpServers()</code> without awaiting it in interactive mode so the TUI opens immediately, then calls <code>startChat()</code> and bakes Tier 2 session memory into turn 0 while zero servers have connected (<a href="https://github.com/google-gemini/gemini-cli/issues/30522">google-gemini/gemini-cli#30522</a>). When servers finish connecting, <code>refreshMcpContext()</code> registers their tools and calls <code>updateSystemInstruction()</code>—which a tiered-context refactor (<a href="https://github.com/google-gemini/gemini-cli/issues/11488">#11488</a>) had disconnected from <code>projectMemory</code>, regressing <a href="https://github.com/google-gemini/gemini-cli/pull/16439">#16439</a>. Moving MCP instructions back into Tier 1 restores interactive startup, <code>/mcp refresh</code>, and <code>/mcp auth</code> (<a href="https://github.com/google-gemini/gemini-cli/pull/30524">#30524</a>).</li>
-          <li><strong>Antigravity (0 reads across 424 sessions).</strong> Antigravity writes <code>initialize.instructions</code> once to <code>&lt;appDataDir&gt;/mcp/&lt;serverName&gt;/instructions.md</code> and lazy-loads tool schemas on disk. Its <code>&lt;mcp_servers&gt;</code> block tells the model that each server folder contains tool schemas and <em>“optionally an <code>instructions.md</code> file”</em> without marking which servers actually wrote one (calling <code>read_file</code> on a server that omitted <code>instructions</code> errors), while <code>call_mcp_tool</code> instructs reading <code>&lt;toolName&gt;.json</code> only (<a href="https://github.com/google-antigravity/antigravity-cli/issues/2005">antigravity-cli#2005</a>). Across 424 local transcripts (257 Desktop App, 167 <code>agy</code> CLI; 114 sessions calling MCP tools), models read <code>&lt;tool&gt;.json</code> 418 times and <code>instructions.md</code> 0 times.</li>
+          <li><strong>Codex Code Mode (13× catalog duplication).</strong> When Codex builds its Code Mode runtime catalog (<code>codex-rs/tools/src/code_mode.rs</code>, verified on <code>main @ 065e18b</code> and observed in a Codex desktop session alongside local CLI <code>0.172.0</code>; the earlier <code>0.157.1</code> trace exercised function-tool mode), it prepends the server’s namespace instructions to every nested tool description even though the <code>exec</code> prompt renderer already handles namespace text (<a href="https://github.com/openai/codex/issues/64526">openai/codex#64526</a>). Zero of the 13 descriptions returned by <code>tools/list</code> carried the 1,394-character introduction; all 13 runtime entries in Code Mode did.</li>
+          <li><strong>Gemini CLI (silent drop in interactive mode and refresh).</strong> Gemini CLI documents that MCP server instructions are appended to <code>systemInstruction</code>. On <code>main</code>, <code>Config.initialize()</code> launches <code>startConfiguredMcpServers()</code> without awaiting it in interactive mode so the TUI opens immediately, then calls <code>startChat()</code> and bakes Tier 2 session memory into turn 0 while zero servers have connected (<a href="https://github.com/google-gemini/gemini-cli/issues/30522">google-gemini/gemini-cli#30522</a>). When servers finish connecting—or when a user runs <code>/mcp refresh</code> or <code>/mcp auth</code>—<code>refreshMcpContext()</code> registers their tools and calls <code>updateSystemInstruction()</code>, which a tiered-context refactor (<a href="https://github.com/google-gemini/gemini-cli/issues/11488">#11488</a>) had disconnected from <code>projectMemory</code>, regressing <a href="https://github.com/google-gemini/gemini-cli/pull/16439">#16439</a>. Moving MCP instructions back into Tier 1 restores interactive startup, <code>/mcp refresh</code>, and <code>/mcp auth</code> (<a href="https://github.com/google-gemini/gemini-cli/pull/30524">#30524</a>).</li>
+          <li><strong>Antigravity (0 reads across 114 MCP sessions).</strong> Antigravity writes <code>initialize.instructions</code> once to <code>&lt;appDataDir&gt;/mcp/&lt;serverName&gt;/instructions.md</code> and lazy-loads tool schemas on disk. Its <code>&lt;mcp_servers&gt;</code> block tells the model that each server folder contains tool schemas and <em>“optionally an <code>instructions.md</code> file”</em> without marking which servers actually wrote one (calling <code>read_file</code> on a server that omitted <code>instructions</code> errors), while <code>call_mcp_tool</code> instructs reading <code>&lt;toolName&gt;.json</code> only (<a href="https://github.com/google-antigravity/antigravity-cli/issues/2005">antigravity-cli#2005</a>). Across 424 local transcripts (257 Desktop App, 167 <code>agy</code> CLI), 114 sessions called MCP tools and read <code>&lt;tool&gt;.json</code> 418 times while reading <code>instructions.md</code> 0 times (0 / 114).</li>
         </ol>
       </section>
 
