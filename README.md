@@ -67,6 +67,8 @@ leg fires on both. A checker nobody has watched fail is not evidence.
 ## Layout
 
 - `index.html` — the whole page. No build step, no dependencies.
+- `reading-guide.html` — dated October 13, 2026 guide to the paper revisions and runtime signal definitions.
+- `mcp-last-mile.html` — dated November 28, 2026 field audit of MCP prompt assembly and plugin catalogs across five client modes.
 - `fonts/` — self-hosted woff2 subsets (latin + latin-ext). No font CDN: the
   page must render identically with no third-party request. Bodoni Moda,
   EB Garamond and JetBrains Mono are used under the SIL Open Font License 1.1;
