@@ -1,7 +1,7 @@
 # cirwel.github.io
 
-Research index and reading guide for Kenny Wang / CIRWEL: systems, papers, datasets, and
-experiments around infrastructure for long-lived AI agents.
+Research index and reading guide for Kenny Wang / CIRWEL: papers, software, datasets, and
+experiments around accountability infrastructure for long-running AI agents.
 
 Served as a GitHub Pages user site at **https://cirwel.github.io/**.
 
