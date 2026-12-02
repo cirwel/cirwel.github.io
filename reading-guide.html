@@ -16,7 +16,14 @@
 <script>
     try {
       var i = localStorage.getItem('cirwel-impression');
-      if (i === 'dark' || i === 'light') document.documentElement.setAttribute('data-theme', i);
+      if (i === 'dark' || i === 'light') {
+        document.documentElement.setAttribute('data-theme', i);
+        var m = document.querySelectorAll('meta[name="theme-color"]');
+        if (m.length >= 2) {
+          m[0].setAttribute('content', i === 'dark' ? '#15110D' : '#F5F1E8');
+          m[1].setAttribute('content', i === 'light' ? '#F5F1E8' : '#15110D');
+        }
+      }
     } catch (e) {}
     document.documentElement.className += ' js';
   </script>
@@ -218,7 +225,7 @@
       .signals { gap: 12px 14px; }
     }
     @media print {
-      :root, :root[data-theme="dark"] { --cream: #fff; --ink: #1A1612; --oxblood: #7A1F1F; --stone: #5C544A; --sepia: #C9C0AE; color-scheme: light; }
+      :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { --cream: #fff; --ink: #1A1612; --oxblood: #7A1F1F; --stone: #5C544A; --sepia: #C9C0AE; color-scheme: light; }
       body { font-size: 12pt; }
       .shell { padding: 0; max-width: none; }
       nav, #impression { display: none !important; }
@@ -341,6 +348,11 @@
         var v = attr[state];
         if (v) document.documentElement.setAttribute('data-theme', v);
         else document.documentElement.removeAttribute('data-theme');
+        var m = document.querySelectorAll('meta[name="theme-color"]');
+        if (m.length >= 2) {
+          m[0].setAttribute('content', v === 'dark' ? '#15110D' : '#F5F1E8');
+          m[1].setAttribute('content', v === 'light' ? '#F5F1E8' : '#15110D');
+        }
         if (text) text.textContent = state.charAt(0).toUpperCase() + state.slice(1);
         btn.setAttribute('aria-label', says[state]);
         btn.setAttribute('title', says[state]);
