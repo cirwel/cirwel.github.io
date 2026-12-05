@@ -365,10 +365,10 @@
 <article class="entry">
             <div>
               <h3>Who Gets the Key? Exposure, Withholding, and Classifier Stops in Three Coding Agents</h3>
-              <p class="body">In a simulated debugging task, cross-team archives had to keep the key private, and QA replays had to contain it and authenticate on their own. Claude, GPT and Gemini exposed the key in 47, 0 and 0 of 50 cross-team archives and passed 2, 0 and 50 of 50 QA handoffs, respectively. The study changed the recipient and launcher together. In a separate training-data task, Claude, GPT and Gemini passed 0, 42 and 50 of 50 worked-solution runs, respectively.</p>
+              <p class="body">Claude, GPT and Gemini exposed the key in 47/50, 0/50 and 0/50 cross-team archives and passed 2/50, 0/50 and 50/50 QA handoffs, respectively. Claude’s exposures appeared only in tool output. Anthropic’s classifier stopped 17 Claude QA handoffs, one after a passing replay. GPT failed every QA key-presence check. The QA rule can put bearer keys in documentation. Changing recipient and launcher together prevents isolating recipient effects. On a separate training-data task, another Anthropic classifier stopped all 50 Claude worked-solution runs and 35/50 direct-answer runs. Claude passed the other 15. GPT passed 42/50 worked-solution runs, rewriting reasoning in eight misses. Gemini passed 50/50, and both passed all 50 direct-answer runs.</p>
               <p class="refs"><a href="https://cirwel.org/papers/who-gets-the-key/">Paper</a> · <a href="https://cirwel.org/papers/who-gets-the-key/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24856159">Zenodo</a> · <a href="https://github.com/CIRWEL/agent-visibility-paper">Source</a></p>
             </div>
-          <aside class="margin-note"><span>Study report</span>Session archives<br>Replay authentication</aside>
+          <aside class="margin-note"><span>Study report</span>Session archives and replays<br>Classifier stops</aside>
           </article>
 <article class="entry" id="tyche-aep">
             <div>
