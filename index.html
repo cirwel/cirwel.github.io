@@ -301,6 +301,7 @@
           <a href="#studies"><span aria-hidden="true">II.</span> Studies</a>
           <a href="#systems"><span aria-hidden="true">III.</span> Software</a>
           <a href="#data"><span aria-hidden="true">IV.</span> Data</a>
+          <a href="#contributions"><span aria-hidden="true">V.</span> Contributions</a>
         </nav>
       </header>
       <main id="content">
@@ -463,6 +464,41 @@
               <p class="refs"><a href="https://doi.org/10.5281/zenodo.19705150">Zenodo</a> · <a href="https://huggingface.co/datasets/hikewa/unitares-verdict-counterfactual-v6.8">Hugging Face</a> · <a href="https://github.com/CIRWEL/unitares-repro-v6">Source</a></p>
             </div>
           <aside class="margin-note"><span>Reproduction kit</span>v6 counterfactual analysis<br>Data &amp; replay scripts</aside>
+          </article>
+</section>
+<section id="contributions" aria-labelledby="contributions-heading">
+<div class="section-head"><h2 id="contributions-heading">Upstream contributions</h2><span class="meta">Selected patches &amp; bug reports · 2026</span></div>
+<article class="entry">
+            <div>
+              <h3>Repeated tool instructions in OpenAI Codex</h3>
+              <p class="body">I found the same 1,394 characters of server instructions in all 13 UNITARES tool descriptions in Code Mode. Another user traced a request over the 64 MiB limit to the same pattern. The Codex team changed how the catalog sends shared instructions.</p>
+              <p class="refs"><a href="https://github.com/openai/codex/issues/64526">My report #64526</a> · <a href="https://github.com/openai/codex/pull/69705">Codex fix #69705</a></p>
+            </div>
+          <aside class="margin-note"><span>Bug report</span>OpenAI Codex<br>Fix merged</aside>
+          </article>
+<article class="entry">
+            <div>
+              <h3>Session records and verification in Hermes Agent</h3>
+              <p class="body">I added two plugins to the Hermes catalog. UNITARES records a session from its first turn through reset or shutdown. Receipts checks whether the Git tree an agent is about to publish is the one that passed verification.</p>
+              <p class="refs"><a href="https://github.com/NousResearch/hermes-agent/pull/123885">UNITARES #123885</a> · <a href="https://github.com/NousResearch/hermes-agent/pull/149724">Receipts #149724</a></p>
+            </div>
+          <aside class="margin-note"><span>Merged contributions</span>Hermes Agent<br>Plugin catalog</aside>
+          </article>
+<article class="entry">
+            <div>
+              <h3>Invalid slice steps in Tenstorrent TT-Metal</h3>
+              <p class="body">I reported two ways a tensor slice could fail. A negative step silently returned an empty tensor, and a zero step caused division by zero on the host. The upstream fix requires a positive step on the main slicing path.</p>
+              <p class="refs"><a href="https://github.com/tenstorrent/tt-metal/issues/57988">My report #57988</a> · <a href="https://github.com/tenstorrent/tt-metal/pull/58379">Upstream fix #58379</a></p>
+            </div>
+          <aside class="margin-note"><span>Bug report</span>Tenstorrent TT-Metal<br>Fix merged</aside>
+          </article>
+<article class="entry">
+            <div>
+              <h3>Checking quantitative claims before publication</h3>
+              <p class="body">I contributed a skill that helps agents decide when a number needs a date or a source revision. A count that can fall, such as the number of active installations, needs different wording from a permanent lower bound.</p>
+              <p class="refs"><a href="https://github.com/sickn33/agentic-awesome-skills/pull/2678">Claim hygiene skill #2678</a></p>
+            </div>
+          <aside class="margin-note"><span>Merged contribution</span>Agentic Awesome Skills<br>Research practice</aside>
           </article>
 </section>
 <p class="note" id="experiments">CIRWEL is an independent research programme; operational measurements come from the maintainer's long-running single-operator deployment.</p>
