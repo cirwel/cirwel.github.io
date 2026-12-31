@@ -14,7 +14,7 @@ data. Hairline rules, no border-radius, no cards.
 
 The index is organized by question. Each paper entry opens with the question it
 asks, in everyday words, beside a short answer that keeps the study's limits.
-The formal title, links, and original technical summary (under "In more detail")
+The paper's title, links, and original technical summary (under "In more detail")
 follow. Concrete studies come first, then theory, software, data, and work in
 other projects. When a paper changes, check its short answer against the new
 abstract. On mobile the answer moves below the question.

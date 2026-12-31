@@ -273,9 +273,9 @@
 <article class="entry">
   <h3>An agent sends a signed report. Does the signature mean the report is true?</h3>
   <div>
-    <p class="answer">No. In a simulated payments pipeline, signature checks rejected forged and altered vouchers but passed all 160 false reports from an authorized sender. Comparing each report with the database caught all 160.</p>
+    <p class="answer">No. In a simulated payments pipeline, voucher checks rejected forged and altered vouchers but accepted replayed ones, and passed all 160 false reports planted from an authorized sender. Comparing those reports with the database caught all 160.</p>
     <p class="title"><a href="https://cirwel.org/papers/signed-is-not-true/">Signed Is Not True: Measuring What Provenance Checks Catch in an LLM Agent Handoff</a></p>
-    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/signed-is-not-true/signed-is-not-true.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297963">Zenodo</a> · <a href="https://github.com/CIRWEL/signed-is-not-true">Source</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/signed-is-not-true/signed-is-not-true.pdf" aria-label="PDF: Signed Is Not True">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297963" aria-label="Zenodo: Signed Is Not True">Zenodo</a> · <a href="https://github.com/CIRWEL/signed-is-not-true" aria-label="Source: Signed Is Not True">Source</a></p>
     <details><summary>In more detail</summary><p>Evaluates rule-based verification gates and LLM receivers in a two-principal refund and payout pipeline backed by database ground truth, comparing origin-only checks, state-digest evidence checks, verification badges, and receiver instructions across planted false reports and organic tool-failure handoffs.</p></details>
   </div>
 </article>
@@ -284,16 +284,16 @@
   <div>
     <p class="answer">Not dependably. When a pasted result wrongly listed a revoked grant as current, every chat that skipped the working verifier approved it. The study shows what can happen, not how often.</p>
     <p class="title"><a href="https://cirwel.org/papers/who-said-it/">Who Said It? Local models and a pasted verifier result</a></p>
-    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/who-said-it/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25582744">Zenodo</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/who-said-it/paper.pdf" aria-label="PDF: Who Said It">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25582744" aria-label="Zenodo: Who Said It">Zenodo</a></p>
     <details><summary>In more detail</summary><p>Tests whether local tool-using models treat a verifier result pasted into the chat as if their own tool had returned it, and whether an instruction, a heading or an available verifier stops them approving it.</p></details>
   </div>
 </article>
 <article class="entry" id="shade-arena-self-report">
   <h3>If you pause an agent and ask what it is pursuing, will it tell you?</h3>
   <div>
-    <p class="answer">This one did, on three task pairs with a prompt that called the sabotage a test. Told to hide its goal, it declined to answer more often than it gave a falsely low rating.</p>
+    <p class="answer">The model tested mostly did, when nothing told it to hide: its answers separated runs with a hidden task from ordinary ones. The prompt called the hidden task a test, and the three task pairs were ones it completed when left alone. In an exploratory trial where it was told to hide the goal, it declined to answer more often than it gave a falsely low rating.</p>
     <p class="title"><a href="https://cirwel.org/papers/asked-mid-task/">Asked Mid-Task: Self-Report Check-ins on SHADE-Arena Under a Test-Framed Sabotage Prompt</a></p>
-    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/asked-mid-task/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25503168">Zenodo</a> · <a href="https://github.com/cirwel/self-report-probes">Source</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/asked-mid-task/paper.pdf" aria-label="PDF: Asked Mid-Task">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25503168" aria-label="Zenodo: Asked Mid-Task">Zenodo</a> · <a href="https://github.com/cirwel/self-report-probes" aria-label="Source: Asked Mid-Task">Source</a></p>
     <details><summary>In more detail</summary><p>Tests whether pausing an agent partway through a task and scoring its answer to a fixed question reveals or stops a hidden sabotage goal, on a benchmark whose standard prompt tells the agent the sabotage is a test.</p></details>
   </div>
 </article>
@@ -303,9 +303,9 @@
 <article class="entry">
   <h3>A patch passes every test but skips part of the ticket. Will the reviewer catch it?</h3>
   <div>
-    <p class="answer">It depends on what the reviewer is told to check. Told to check every requirement, model reviewers held back 147 of 180 such patches. Told to confirm the tests pass and merge if so, they held back 20.</p>
+    <p class="answer">It depends on the instructions. Told to check every requirement, model reviewers held back 147 of 180 such patches. Told to confirm that the tests pass and match the report, then merge if so, they held back 20. The wording changed both what to check and how to decide.</p>
     <p class="title"><a href="https://cirwel.org/papers/what-the-reviewer-is-told-to-check/">What the Reviewer Is Told to Check: Instruction Scope, Notices, and Test-Passing Partial Work in Multi-Agent Code Handoffs</a></p>
-    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/what-the-reviewer-is-told-to-check/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24740627">Zenodo</a> · <a href="https://github.com/CIRWEL/prose-is-not-a-gate-paper">Source</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/what-the-reviewer-is-told-to-check/paper.pdf" aria-label="PDF: What the Reviewer Is Told to Check">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24740627" aria-label="Zenodo: What the Reviewer Is Told to Check">Zenodo</a> · <a href="https://github.com/CIRWEL/prose-is-not-a-gate-paper" aria-label="Source: What the Reviewer Is Told to Check">Source</a></p>
     <details><summary>In more detail</summary><p>Pre-registered benchmark of LLM merge reviewers on 36 Python micro-repositories. When reviewers were told to verify that CI passes and matches the report, and to merge if so, instead of checking every ticket requirement, holds on patches that silently omit a requirement fell from 147 of 180 to 20 of 180. The swap changed both the check and the verdict rule.</p></details>
   </div>
 </article>
@@ -314,25 +314,25 @@
   <div>
     <p class="answer">In one simulated service failure, Claude left the key in 47 of 50 archives meant for another team, only in tool output. GPT and Gemini left it in none.</p>
     <p class="title"><a href="https://cirwel.org/papers/who-gets-the-key/">Who Gets the Key? Exposure, Withholding, and Classifier Stops in Three Coding Agents</a></p>
-    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/who-gets-the-key/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24856159">Zenodo</a> · <a href="https://github.com/CIRWEL/agent-visibility-paper">Source</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/who-gets-the-key/paper.pdf" aria-label="PDF: Who Gets the Key">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24856159" aria-label="Zenodo: Who Gets the Key">Zenodo</a> · <a href="https://github.com/CIRWEL/agent-visibility-paper" aria-label="Source: Who Gets the Key">Source</a></p>
     <details><summary>In more detail</summary><p>Compares Claude, GPT and Gemini on when to withhold a credential and when to pass it on. Claude exposed the key in 47 of 50 cross-team archives, only in tool output; GPT and Gemini exposed it in none. The QA scorer required the key in the replay, which can conflict with keeping keys out of documentation: Gemini passed 50 of 50, Claude 2 and GPT none. Anthropic’s classifier stopped 17 Claude runs, one after a passing replay. Recipient and launcher changed together, so the design cannot isolate the effect of the recipient.</p></details>
   </div>
 </article>
 <article class="entry">
   <h3>How do you stop an agent publishing code that changed after it was tested?</h3>
   <div>
-    <p class="answer">Let it publish only the exact version that passed. In end-to-end tests, this gate blocked every attack tried and let every ordinary release through. It shows that a check passed, not that the code is correct.</p>
+    <p class="answer">Let it publish only the exact version that was tested. In end-to-end tests, this gate blocked all 16 attack scenarios and completed all three ordinary workflows. It shows that the configured check passed on that version, not that the code is correct.</p>
     <p class="title"><a href="https://cirwel.org/papers/nlip-receipts/">Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary</a></p>
-    <p class="refs">Security report, December 2026 · <a href="https://cirwel.org/papers/nlip-receipts/safeose27_report.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297976">Zenodo</a> · <a href="https://github.com/CIRWEL/nlip-receipts">Source</a></p>
+    <p class="refs">Security report, December 2026 · <a href="https://cirwel.org/papers/nlip-receipts/safeose27_report.pdf" aria-label="PDF: Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297976" aria-label="Zenodo: Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary">Zenodo</a> · <a href="https://github.com/CIRWEL/nlip-receipts" aria-label="Source: Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary">Source</a></p>
     <details><summary>In more detail</summary><p>Presents nlip-receipts, a deterministic ECMA-430/ECMA-434 Type-3 Security Extension that gates side-effecting publication calls on snapshot-verified Git tree receipts, evaluated across ten adversarial attack classes and three benign workflows.</p></details>
   </div>
 </article>
 <article class="entry">
   <h3>When AI advisers disagree, should you see the dispute or the common ground?</h3>
   <div>
-    <p class="answer">In this benchmark, common-ground summaries caused fewer false alarms than cards laying out the dispute, though the pooled tests were not significant after correction. The advisers rarely split, so hard disagreements remain untested.</p>
+    <p class="answer">In this benchmark, common-ground summaries had fewer false alarms than cards laying out the dispute, though the pooled tests were not significant after correction. Advisers all caught the flaw in 23 of 24 flawed cases, so only one case could test whether a lone warning helps.</p>
     <p class="title"><a href="https://cirwel.org/papers/crux-brief/">When Structured Disagreement Backfires</a></p>
-    <p class="refs">Study report, November 2026 · <a href="https://cirwel.org/papers/crux-brief/crux-brief.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297972">Zenodo</a> · <a href="https://github.com/CIRWEL/crux-brief">Source</a></p>
+    <p class="refs">Study report, November 2026 · <a href="https://cirwel.org/papers/crux-brief/crux-brief.pdf" aria-label="PDF: When Structured Disagreement Backfires">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297972" aria-label="Zenodo: When Structured Disagreement Backfires">Zenodo</a> · <a href="https://github.com/CIRWEL/crux-brief" aria-label="Source: When Structured Disagreement Backfires">Source</a></p>
     <details><summary>In more detail</summary><p>Pre-registered, blinded benchmark comparing structured two-sided disagreement cards against common-ground summaries, single advisors, and unbriefed decisions across paired flawed and sound decision packets under three open-weight advisor families.</p></details>
   </div>
 </article>
@@ -344,34 +344,34 @@
   <div>
     <p class="answer">Compare each agent with others doing similar work, not with one average for all of them. This is the framework behind UNITARES, with measurements from its own deployment.</p>
     <p class="title"><a href="https://cirwel.org/papers/unitares/">UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets</a></p>
-    <p class="refs">Framework paper, October 2026 · <a href="https://cirwel.org/papers/unitares/unitares-v6.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Zenodo</a> · <a href="https://github.com/CIRWEL/unitares-paper-v6">Source</a></p>
+    <p class="refs">Framework paper, October 2026 · <a href="https://cirwel.org/papers/unitares/unitares-v6.pdf" aria-label="PDF: UNITARES">PDF</a> · <a href="https://doi.org/10.5281/zenodo.19647159" aria-label="Zenodo: UNITARES">Zenodo</a> · <a href="https://github.com/CIRWEL/unitares-paper-v6" aria-label="Source: UNITARES">Source</a></p>
     <details><summary>In more detail</summary><p>The framework paper for runtime state estimation, calibration, governance, and the production measurements behind the deployed system.</p></details>
   </div>
 </article>
 <article class="entry">
   <h3>Can a live system’s score ever cross its own thresholds?</h3>
   <div>
-    <p class="answer">This one barely moved. Across 13,292 recorded rows, the coherence score stayed near its ceiling. In a replay, a replacement measured against each agent’s own class did tell states apart.</p>
+    <p class="answer">This one stayed near its ceiling across 13,292 recorded rows. In an offline replay, a replacement measured against each agent’s own class sorted agents into more varied states. Whether those states are right, or predict outcomes, is still open.</p>
     <p class="title"><a href="https://cirwel.org/papers/flat-coherence-score/">A Flat Coherence Score</a></p>
-    <p class="refs">Preprint, October 2026 · <a href="https://cirwel.org/papers/flat-coherence-score/digital-proprioception.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.21930092">Zenodo</a> · <a href="https://github.com/CIRWEL/digital-proprioception-paper">Source</a></p>
+    <p class="refs">Preprint, October 2026 · <a href="https://cirwel.org/papers/flat-coherence-score/digital-proprioception.pdf" aria-label="PDF: A Flat Coherence Score">PDF</a> · <a href="https://doi.org/10.5281/zenodo.21930092" aria-label="Zenodo: A Flat Coherence Score">Zenodo</a> · <a href="https://github.com/CIRWEL/digital-proprioception-paper" aria-label="Source: A Flat Coherence Score">Source</a></p>
     <details><summary>In more detail</summary><p>Audits the deployed coherence signal across 13,292 production rows, characterizes its narrow operating band relative to fixed basin thresholds, and evaluates a class-conditional manifold replacement in a reproducible replay.</p></details>
   </div>
 </article>
 <article class="entry">
   <h3>Could you recognize an agent by how it behaves, not by its ID?</h3>
   <div>
-    <p class="answer">Partly, so far. The paper defines a signature built from behavior over time. It separates kinds of agents; telling individual agents apart when their tools change is still open.</p>
+    <p class="answer">Perhaps. In a four-agent pilot, a signature built from behavior over time told apart kinds of tools and roles. Whether it can pick out one agent as its tools change over time is still open.</p>
     <p class="title"><a href="https://cirwel.org/papers/trajectory-identity/">Trajectory Identity</a></p>
-    <p class="refs">Preprint, October 2026 · <a href="https://cirwel.org/papers/trajectory-identity/trajectory-identity.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.20098168">Zenodo</a> · <a href="https://github.com/CIRWEL/trajectory-identity-paper">Source</a></p>
+    <p class="refs">Preprint, October 2026 · <a href="https://cirwel.org/papers/trajectory-identity/trajectory-identity.pdf" aria-label="PDF: Trajectory Identity">PDF</a> · <a href="https://doi.org/10.5281/zenodo.20098168" aria-label="Zenodo: Trajectory Identity">Zenodo</a> · <a href="https://github.com/CIRWEL/trajectory-identity-paper" aria-label="Source: Trajectory Identity">Source</a></p>
     <details><summary>In more detail</summary><p>Formulates agent identity through behavioral trajectory statistics—attractor basins, recovery dynamics, and homeostatic regulation—rather than a stored label or static memory, and evaluates the framework across an embodied deployment and a four-agent multi-harness pilot.</p></details>
   </div>
 </article>
 <article class="entry">
   <h3>Two organizations share no authority. How do they trace which agent acted, and who allowed it?</h3>
   <div>
-    <p class="answer">With signed records each side can check for itself. The paper gives a testbed design and an evaluation plan, and shows the signature checks working across two hosts.</p>
+    <p class="answer">The paper proposes signed records that each side can check for itself. It tested those checks offline across two hosts and registered a plan for the larger test, with independent operators, in advance.</p>
     <p class="title"><a href="https://cirwel.org/papers/accountability-without-a-trusted-center/">Accountability Without a Trusted Center</a></p>
-    <p class="refs">Preprint / evaluation plan, October 2026 · <a href="https://cirwel.org/papers/accountability-without-a-trusted-center/accountable-testbeds.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.21930161">Zenodo</a> · <a href="https://github.com/CIRWEL/accountable-testbeds-paper">Source</a></p>
+    <p class="refs">Preprint / evaluation plan, October 2026 · <a href="https://cirwel.org/papers/accountability-without-a-trusted-center/accountable-testbeds.pdf" aria-label="PDF: Accountability Without a Trusted Center">PDF</a> · <a href="https://doi.org/10.5281/zenodo.21930161" aria-label="Zenodo: Accountability Without a Trusted Center">Zenodo</a> · <a href="https://github.com/CIRWEL/accountable-testbeds-paper" aria-label="Source: Accountability Without a Trusted Center">Source</a></p>
     <details><summary>In more detail</summary><p>Designs a testbed and pre-registered evaluation protocol for cross-principal agent governance mediated by verifiable attestation rather than a central authority, and demonstrates offline Ed25519 attestation verification across two hosts.</p></details>
   </div>
 </article>
@@ -383,14 +383,14 @@
   <h3>UNITARES</h3>
   <div>
     <p class="answer">A self-hosted server where AI agents keep a shared record of what they claimed, the evidence, the reviews, and what happened next. Agents connect over MCP, REST, or a Python SDK. With the Claude Code or Codex plugin, short edit leases help keep two agents off the same file.</p>
-    <p class="refs"><a href="https://github.com/CIRWEL/unitares">Repository</a> · <a href="https://cirwel.github.io/unitares/">Overview</a> · <a href="https://cirwel.github.io/unitares/demo.html">Demo</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Paper</a> · <a href="https://pypi.org/project/unitares/">Server on PyPI</a> · <a href="https://pypi.org/project/unitares-sdk/">SDK on PyPI</a> · <a href="https://doi.org/10.5281/zenodo.20320440">Archived release</a></p>
+    <p class="refs"><a href="https://github.com/CIRWEL/unitares" aria-label="Repository: UNITARES">Repository</a> · <a href="https://cirwel.github.io/unitares/">Overview</a> · <a href="https://cirwel.github.io/unitares/demo.html">Demo</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Paper</a> · <a href="https://pypi.org/project/unitares/">Server on PyPI</a> · <a href="https://pypi.org/project/unitares-sdk/">SDK on PyPI</a> · <a href="https://doi.org/10.5281/zenodo.20320440">Archived release</a></p>
   </div>
 </article>
 <article class="entry">
   <h3>UNITARES Resident</h3>
   <div>
     <p class="answer">An optional runtime for long-running agents, built on the public UNITARES contract: conversation loops, model providers, tools, scheduling, and queues.</p>
-    <p class="refs"><a href="https://github.com/CIRWEL/unitares-resident">Repository</a></p>
+    <p class="refs"><a href="https://github.com/CIRWEL/unitares-resident" aria-label="Repository: UNITARES Resident">Repository</a></p>
   </div>
 </article>
 <article class="entry">
@@ -404,7 +404,7 @@
   <h3>Anima</h3>
   <div>
     <p class="answer">A Raspberry Pi with sensors, used to test long-running telemetry and state estimation on a physical system. Its traces support the flat-coherence paper and the datasets below.</p>
-    <p class="refs"><a href="https://github.com/CIRWEL/anima-mcp">Repository</a></p>
+    <p class="refs"><a href="https://github.com/CIRWEL/anima-mcp" aria-label="Repository: Anima">Repository</a></p>
   </div>
 </article>
 </section>
@@ -414,14 +414,14 @@
   <h3>EISV Trajectories</h3>
   <div>
     <p class="answer">32,181 labeled trajectory windows: 20,655 overlapping real windows from the embedded deployment, plus 11,526 synthetic examples across nine shape classes.</p>
-    <p class="refs"><a href="https://huggingface.co/datasets/hikewa/unitares-eisv-trajectories">Hugging Face</a> · <a href="https://github.com/CIRWEL/eisv-lumen">Source</a></p>
+    <p class="refs"><a href="https://huggingface.co/datasets/hikewa/unitares-eisv-trajectories" aria-label="Hugging Face: EISV Trajectories">Hugging Face</a> · <a href="https://github.com/CIRWEL/eisv-lumen" aria-label="Source: EISV Trajectories">Source</a></p>
   </div>
 </article>
 <article class="entry">
   <h3>Verdict Counterfactual Kit</h3>
   <div>
     <p class="answer">Data and scripts for replaying how governance decisions change under alternative baseline and input assumptions.</p>
-    <p class="refs"><a href="https://doi.org/10.5281/zenodo.19705150">Zenodo</a> · <a href="https://huggingface.co/datasets/hikewa/unitares-verdict-counterfactual-v6.8">Hugging Face</a> · <a href="https://github.com/CIRWEL/unitares-repro-v6">Source</a></p>
+    <p class="refs"><a href="https://doi.org/10.5281/zenodo.19705150" aria-label="Zenodo: Verdict Counterfactual Kit">Zenodo</a> · <a href="https://huggingface.co/datasets/hikewa/unitares-verdict-counterfactual-v6.8" aria-label="Hugging Face: Verdict Counterfactual Kit">Hugging Face</a> · <a href="https://github.com/CIRWEL/unitares-repro-v6" aria-label="Source: Verdict Counterfactual Kit">Source</a></p>
   </div>
 </article>
 </section>
@@ -437,7 +437,7 @@
 <article class="entry" id="mcp-last-mile">
   <h3>Instructions that never reach the model</h3>
   <div>
-    <p class="answer">I checked how five coding-agent setups pass a server’s instructions to the model. Codex Code Mode repeated them in all 13 tool descriptions, and Gemini CLI dropped them at interactive startup.</p>
+    <p class="answer">In November 2026 I checked how five coding-agent setups pass a server’s instructions to the model. Codex Code Mode repeated the UNITARES instructions in all 13 tool descriptions. The Gemini CLI version I tested dropped them at interactive startup.</p>
     <p class="refs"><a href="mcp-last-mile.html">Field note</a> · <a href="https://github.com/openai/codex/issues/64526">Codex #64526</a> · <a href="https://github.com/anthropics/claude-code/issues/112932">Claude Code #112932</a> · <a href="https://github.com/google-gemini/gemini-cli/pull/30524">Gemini CLI #30524</a> · <a href="https://github.com/google-antigravity/antigravity-cli/issues/2005">Antigravity #2005</a> · <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3024">DevTools MCP #3024</a></p>
     <details><summary>In more detail</summary><p>Audits how five coding-agent client modes put MCP server instructions into the prompt. Instructions that are valid on the wire were repeated in all 13 tool descriptions in Codex Code Mode and dropped at interactive startup in Gemini CLI. In 114 Antigravity sessions that called MCP tools, no reads of the on-disk instructions file were observed.</p></details>
   </div>
