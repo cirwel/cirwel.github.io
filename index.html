@@ -170,77 +170,64 @@
     p, h1, h2, h3 { margin: 0; }
     .shell { max-width: 1200px; margin: auto; padding: 0 50px; }
     .masthead { display: flex; justify-content: space-between; align-items: center; padding: 19px 0; border-bottom: 1px solid var(--ink); }
-    .label, .meta, .profile-links, nav, .footer, .margin-note, .refs { font: 12px/1.7 var(--mono); }
+    .label, #impression { font: 16px/1.4 var(--serif); }
     .label { color: var(--stone); }
-    #impression { display: none; align-items: center; gap: 0.42em; color: var(--stone); background: transparent; border: 0; padding: 8px 0 8px 12px; cursor: pointer; font: 11px/1 var(--mono); min-height: 44px; }
+    #impression { display: none; align-items: center; gap: .4em; color: var(--stone); background: transparent; border: 0; padding: 8px 0 8px 12px; cursor: pointer; min-height: 44px; }
     .js #impression { display: inline-flex; }
     #impression:hover { color: var(--oxblood); }
-    #impression [data-impression-state] { min-width: 4.2ch; text-align: left; }
-    .profile { display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px 70px; align-items: end; padding: 46px 0 0; }
-    h1 { font: 400 clamp(70px, 10vw, 136px)/.88 var(--display); letter-spacing: -.055em; }
-    h1 span { display: block; }
-    h1 .surname { margin-left: .65em; font-family: var(--serif); font-style: italic; font-size: 1.15em; font-weight: 400; }
-    .profile-detail { padding-bottom: 6px; }
-    .bio { font-size: 18px; color: var(--stone); padding-left: 16px; border-left: 2px solid var(--oxblood); }
-    .profile-links { display: flex; flex-wrap: wrap; gap: 7px 20px; margin-top: 24px; }
-    nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 38px; margin-top: 20px; padding: 16px 0; border-top: 1px solid var(--sepia); border-bottom: 1px solid var(--sepia); }
-    nav a { color: var(--ink); text-decoration: none; padding: 4px 0; }
-    nav a span { color: var(--oxblood); margin-right: 9px; }
-    .opening { display: grid; grid-template-columns: 1.5fr 1fr; gap: 70px; padding: 30px 0 44px; }
-    .intro { font-size: 25px; line-height: 1.3; max-width: 32ch; }
-    .site-link { font-size: 17px; color: var(--stone); max-width: 32ch; padding-top: 3px; }
-    section { margin-bottom: 54px; counter-reset: entry; }
-    .section-head { display: grid; grid-template-columns: 1fr 220px; gap: 24px; align-items: baseline; padding: 15px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--sepia); }
-    h2 { font: 400 38px/1.2 var(--display); letter-spacing: -.02em; }
-    .meta { color: var(--stone); }
-    .entry { display: grid; grid-template-columns: 45px minmax(0, 1fr) 220px; gap: 24px; padding: 25px 0; border-bottom: 1px solid var(--sepia); counter-increment: entry; }
-    .entry::before { content: counter(entry, decimal-leading-zero); color: var(--oxblood); font: 13px/1.8 var(--mono); padding-top: 3px; }
-    h3 { font: 500 27px/1.16 var(--serif); max-width: 35ch; }
-    .body { color: var(--stone); font-size: 18px; line-height: 1.45; margin-top: 9px; max-width: 62ch; }
-    .refs { margin-top: 12px; font-size: 13px; }
+    #impression [data-impression-state] { min-width: 2.6em; text-align: left; }
+    .profile { display: grid; grid-template-columns: 5fr 6fr; gap: 16px 56px; align-items: end; padding: 38px 0 6px; }
+    h1 { font: 400 clamp(52px, 6.4vw, 80px)/1 var(--display); letter-spacing: -.035em; white-space: nowrap; }
+    h1 span { font-family: var(--serif); font-style: italic; font-size: 1.1em; }
+    .bio { font-size: 18px; color: var(--stone); padding-bottom: 8px; }
+    .drift { display: block; width: 100%; height: auto; color: var(--oxblood); margin-top: 14px; }
+    .drift path { vector-effect: non-scaling-stroke; }
+    .fine { stroke-width: .6; opacity: .75; }
+    .bold { stroke-width: 2.6; }
+    .fill { fill: currentColor; }
+    .opening { display: grid; grid-template-columns: 6fr 5fr; gap: 56px; padding: 32px 0 34px; }
+    .intro { font-size: 24px; line-height: 1.36; text-wrap: pretty; }
+    .site-link { font-size: 18px; color: var(--stone); padding-top: 4px; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 30px; padding: 10px 0; border-top: 1px solid var(--sepia); font-size: 19px; }
+    nav a { padding: 6px 0; }
+    section { margin-bottom: 60px; }
+    .section-head { padding: 20px 0 18px; border-top: 2px solid var(--ink); }
+    h2 { font: 400 40px/1.15 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+    .lede { color: var(--stone); font-size: 18px; margin-top: 6px; }
+    .entry { display: grid; grid-template-columns: 5fr 6fr; gap: 12px 56px; padding: 26px 0 24px; border-top: 1px solid var(--sepia); }
+    .entry > div { max-width: 60ch; }
+    h3 { font: 500 26px/1.22 var(--serif); text-wrap: pretty; }
+    .answer { text-wrap: pretty; }
+    .title { font-style: italic; font-size: 18px; line-height: 1.35; margin-top: 12px; }
+    .refs, details { font-size: 17px; color: var(--stone); margin-top: 6px; }
     .refs a { white-space: nowrap; }
-    .margin-note { color: var(--stone); border-left: 1px solid var(--sepia); padding-left: 17px; align-self: start; margin-top: 4px; }
-    .margin-note span { display: block; color: var(--oxblood); margin-bottom: 7px; }
-    .note { font-size: 17px; color: var(--stone); max-width: 65ch; margin: 20px 0 0 69px; }
-    #experiments { margin-bottom: 50px; }
-    .footer { border-top: 1px solid var(--ink); padding: 20px 0 30px; color: var(--stone); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    summary { cursor: pointer; width: fit-content; padding: 3px 0; }
+    summary:hover { color: var(--oxblood); }
+    details p { font-size: 18px; margin: 6px 0 4px; padding-left: 16px; border-left: 1px solid var(--sepia); }
+    .note { font-size: 18px; color: var(--stone); padding-top: 18px; border-top: 1px solid var(--sepia); }
+    #experiments { margin-bottom: 40px; }
+    .footer { border-top: 1px solid var(--ink); padding: 18px 0 30px; color: var(--stone); font-size: 17px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     .skip { position: absolute; top: -100px; padding: 10px; background: var(--cream); z-index: 1; }
     .skip:focus { top: 8px; }
     @media (max-width: 800px) {
-      .shell { padding: 0 25px; }
-      .profile { gap: 25px; }
-      .opening { gap: 25px; }
-      .entry { grid-template-columns: 28px minmax(0, 1fr); gap: 15px; }
-      .margin-note { grid-column: 2; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 0; }
-      .margin-note span { margin: 0; }
-      .section-head { grid-template-columns: 1fr; gap: 6px; }
-      .note { margin-left: 43px; }
-    }
-    @media (max-width: 560px) {
-      .shell { padding: 0 20px; }
-      .masthead { padding: 10px 0; }
-      .profile { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
-      h1 { font-size: clamp(70px, 21vw, 112px); }
-      .profile-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; }
-      .bio { font-size: 16px; padding-left: 12px; }
-      .profile-links { margin: 0; gap: 5px 15px; }
-      nav { margin-top: 0; gap: 5px 19px; }
-      .refs { line-height: 2.1; }
-      nav a span { margin-right: 5px; }
-      .opening { grid-template-columns: 1fr; gap: 16px; padding: 25px 0 32px; }
-      .intro { font-size: 23px; }
-      .site-link { max-width: none; font-size: 16px; }
-      h2 { font-size: 31px; }
-      h3 { font-size: 25px; }
-      .body { font-size: 17px; }
-      .entry { padding: 21px 0; }
+      .shell { padding: 0 22px; }
+      .masthead { padding: 8px 0; }
+      .profile, .opening, .entry { grid-template-columns: 1fr; }
+      .profile { padding-top: 26px; }
+      .opening { gap: 18px; padding: 24px 0; }
+      .intro { font-size: 22px; }
+      .drift { width: 150%; margin-left: -50%; }
+      .shell { overflow-x: clip; }
+      nav { gap: 2px 22px; }
+      section { margin-bottom: 44px; }
+      h2 { font-size: 32px; }
+      h3 { font-size: 24px; }
+      body { font-size: 19px; }
     }
     @media print {
       :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { --cream: #fff; --ink: #1A1612; --oxblood: #7A1F1F; --stone: #5C544A; --sepia: #C9C0AE; color-scheme: light; }
-      #impression, nav, .skip { display: none !important; }
-      h1 { font-size: 65px; }
+      #impression, nav, .skip, details { display: none !important; }
       .entry { break-inside: avoid; }
-      .profile { padding-top: 20px; }
     }
   </style>
 </head>
@@ -264,228 +251,225 @@
     </div>
     <div class="layout">
       <header class="profile">
-        <h1><span>Kenny</span> <span class="surname">Wang</span></h1>
-        <div class="profile-detail">
-        <p class="bio">Independent researcher.<br>Founder, CIRWEL.</p>
-        <div class="profile-links">
-          <a href="https://orcid.org/0009-0006-7544-2374">ORCID</a>
-          <a href="https://github.com/CIRWEL">GitHub</a>
-          <a href="https://huggingface.co/hikewa">Hugging Face</a>
-          <a href="mailto:founder@cirwel.org">Email</a>
-        </div>
-        </div>
-        <nav aria-label="Research index">
-          <a href="#research"><span aria-hidden="true">I.</span> Papers</a>
-          <a href="#studies"><span aria-hidden="true">II.</span> Studies</a>
-          <a href="#systems"><span aria-hidden="true">III.</span> Software</a>
-          <a href="#data"><span aria-hidden="true">IV.</span> Data</a>
-          <a href="#contributions"><span aria-hidden="true">V.</span> Contributions</a>
-        </nav>
+        <h1>Kenny <span>Wang</span></h1>
+        <p class="bio">Independent researcher. Founder, CIRWEL.<br><a href="https://orcid.org/0009-0006-7544-2374">ORCID</a> · <a href="https://github.com/CIRWEL">GitHub</a> · <a href="https://huggingface.co/hikewa">Hugging Face</a> · <a href="mailto:founder@cirwel.org">Email</a></p>
       </header>
+      <svg class="drift" viewBox="0 0 1100 202" aria-hidden="true" fill="none" stroke="currentColor"><path class="fine" d="M0 135.7L15.3 135.8L30.6 135.4L45.8 134.5L61.1 133.2L76.4 131.5L91.7 129.4L106.9 127.1L122.2 124.5L137.5 121.9L152.8 119.1L168.1 116.4L183.3 113.8L198.6 111.4L213.9 109.2L229.2 107.4L244.4 105.9L259.7 104.9L275 104.3L290.3 104.2L305.6 104.6L320.8 105.4L336.1 106.7L351.4 108.4L366.7 110.4L381.9 112.7L397.2 115.2L412.5 117.9L427.8 120.6L443.1 123.3L458.3 126L473.6 128.4L488.9 130.6L504.2 132.5L519.4 133.9L534.7 135L550 135.6L565.3 135.8L580.6 135.5L595.8 134.7L611.1 133.5L626.4 131.8L641.7 129.8L656.9 127.5L672.2 125L687.5 122.4L702.8 119.6L718.1 116.9L733.3 114.3L748.6 111.8L763.9 109.6L779.2 107.7L794.4 106.2L809.7 105.1L825 104.4L840.3 104.2L855.6 104.5L870.8 105.2L886.1 106.4L901.4 108L916.7 110L931.9 112.2L947.2 114.7L962.5 117.4L977.8 120.1L993.1 122.8L1008.3 125.5L1023.6 127.9L1038.9 130.2L1054.2 132.1L1069.4 133.7L1084.7 134.8L1100 135.6M0 132.6L15.3 132.2L30.6 131.4L45.8 130.3L61.1 128.9L76.4 127.2L91.7 125.3L106.9 123.2L122.2 121L137.5 118.8L152.8 116.7L168.1 114.6L183.3 112.7L198.6 111L213.9 109.6L229.2 108.5L244.4 107.7L259.7 107.4L275 107.3L290.3 107.7L305.6 108.5L320.8 109.6L336.1 111L351.4 112.6L366.7 114.5L381.9 116.6L397.2 118.8L412.5 121L427.8 123.1L443.1 125.2L458.3 127.1L473.6 128.8L488.9 130.3L504.2 131.4L519.4 132.2L534.7 132.6L550 132.7L565.3 132.3L580.6 131.6L595.8 130.6L611.1 129.2L626.4 127.5L641.7 125.7L656.9 123.6L672.2 121.4L687.5 119.2L702.8 117.1L718.1 115L733.3 113L748.6 111.3L763.9 109.8L779.2 108.7L794.4 107.9L809.7 107.4L825 107.3L840.3 107.6L855.6 108.3L870.8 109.3L886.1 110.7L901.4 112.3L916.7 114.2L931.9 116.2L947.2 118.3L962.5 120.5L977.8 122.7L993.1 124.8L1008.3 126.8L1023.6 128.5L1038.9 130L1054.2 131.2L1069.4 132.1L1084.7 132.6L1100 132.7M0 129.1L15.3 128.5L30.6 127.6L45.8 126.5L61.1 125.1L76.4 123.7L91.7 122.1L106.9 120.4L122.2 118.8L137.5 117.1L152.8 115.6L168.1 114.2L183.3 113L198.6 111.9L213.9 111.2L229.2 110.6L244.4 110.4L259.7 110.5L275 110.8L290.3 111.4L305.6 112.3L320.8 113.4L336.1 114.7L351.4 116.2L366.7 117.8L381.9 119.4L397.2 121.1L412.5 122.7L427.8 124.3L443.1 125.7L458.3 126.9L473.6 128L488.9 128.8L504.2 129.3L519.4 129.6L534.7 129.5L550 129.2L565.3 128.6L580.6 127.8L595.8 126.7L611.1 125.4L626.4 124L641.7 122.4L656.9 120.7L672.2 119.1L687.5 117.4L702.8 115.9L718.1 114.4L733.3 113.2L748.6 112.1L763.9 111.3L779.2 110.7L794.4 110.4L809.7 110.4L825 110.7L840.3 111.3L855.6 112.1L870.8 113.2L886.1 114.5L901.4 115.9L916.7 117.5L931.9 119.1L947.2 120.8L962.5 122.4L977.8 124L993.1 125.4L1008.3 126.7L1023.6 127.8L1038.9 128.6L1054.2 129.2L1069.4 129.5L1084.7 129.6L1100 129.3M0 125.6L15.3 125L30.6 124.2L45.8 123.3L61.1 122.3L76.4 121.2L91.7 120.1L106.9 118.9L122.2 117.8L137.5 116.8L152.8 115.9L168.1 115.1L183.3 114.4L198.6 113.9L213.9 113.6L229.2 113.5L244.4 113.6L259.7 113.9L275 114.3L290.3 114.9L305.6 115.7L320.8 116.6L336.1 117.6L351.4 118.7L366.7 119.8L381.9 121L397.2 122.1L412.5 123.1L427.8 124L443.1 124.9L458.3 125.5L473.6 126L488.9 126.4L504.2 126.5L519.4 126.4L534.7 126.2L550 125.7L565.3 125.1L580.6 124.4L595.8 123.5L611.1 122.5L626.4 121.4L641.7 120.3L656.9 119.1L672.2 118L687.5 117L702.8 116.1L718.1 115.2L733.3 114.5L748.6 114L763.9 113.7L779.2 113.5L794.4 113.5L809.7 113.8L825 114.2L840.3 114.8L855.6 115.6L870.8 116.4L886.1 117.4L901.4 118.5L916.7 119.6L931.9 120.7L947.2 121.9L962.5 122.9L977.8 123.9L993.1 124.7L1008.3 125.4L1023.6 126L1038.9 126.3L1054.2 126.5L1069.4 126.5L1084.7 126.2L1100 125.8M0 122.5L15.3 122.1L30.6 121.6L45.8 121.1L61.1 120.5L76.4 119.9L91.7 119.3L106.9 118.8L122.2 118.2L137.5 117.8L152.8 117.3L168.1 117L183.3 116.8L198.6 116.6L213.9 116.6L229.2 116.7L244.4 116.8L259.7 117.1L275 117.4L290.3 117.9L305.6 118.3L320.8 118.9L336.1 119.5L351.4 120L366.7 120.6L381.9 121.2L397.2 121.7L412.5 122.2L427.8 122.6L443.1 123L458.3 123.2L473.6 123.4L488.9 123.4L504.2 123.3L519.4 123.2L534.7 122.9L550 122.6L565.3 122.2L580.6 121.7L595.8 121.2L611.1 120.6L626.4 120L641.7 119.4L656.9 118.9L672.2 118.3L687.5 117.8L702.8 117.4L718.1 117.1L733.3 116.8L748.6 116.7L763.9 116.6L779.2 116.6L794.4 116.8L809.7 117L825 117.4L840.3 117.8L855.6 118.2L870.8 118.8L886.1 119.3L901.4 119.9L916.7 120.5L931.9 121.1L947.2 121.6L962.5 122.1L977.8 122.5L993.1 122.9L1008.3 123.2L1023.6 123.3L1038.9 123.4L1054.2 123.4L1069.4 123.2L1084.7 123L1100 122.7M0 120.2L15.3 120.1L30.6 120.1L45.8 120L61.1 120L76.4 119.9L91.7 119.9L106.9 119.8L122.2 119.8L137.5 119.8L152.8 119.7L168.1 119.7L183.3 119.7L198.6 119.7L213.9 119.7L229.2 119.7L244.4 119.7L259.7 119.8L275 119.8L290.3 119.9L305.6 119.9L320.8 120L336.1 120L351.4 120.1L366.7 120.1L381.9 120.2L397.2 120.2L412.5 120.2L427.8 120.3L443.1 120.3L458.3 120.3L473.6 120.3L488.9 120.3L504.2 120.3L519.4 120.3L534.7 120.2L550 120.2L565.3 120.1L580.6 120.1L595.8 120L611.1 120L626.4 119.9L641.7 119.9L656.9 119.8L672.2 119.8L687.5 119.8L702.8 119.7L718.1 119.7L733.3 119.7L748.6 119.7L763.9 119.7L779.2 119.7L794.4 119.7L809.7 119.8L825 119.8L840.3 119.9L855.6 119.9L870.8 120L886.1 120L901.4 120.1L916.7 120.1L931.9 120.2L947.2 120.2L962.5 120.2L977.8 120.3L993.1 120.3L1008.3 120.3L1023.6 120.3L1038.9 120.3L1054.2 120.3L1069.4 120.3L1084.7 120.2L1100 120.2M0 118.9L15.3 119.3L30.6 119.8L45.8 120.3L61.1 120.8L76.4 121.2L91.7 121.6L106.9 122L122.2 122.3L137.5 122.5L152.8 122.7L168.1 122.8L183.3 122.8L198.6 122.7L213.9 122.5L229.2 122.3L244.4 122L259.7 121.6L275 121.2L290.3 120.7L305.6 120.2L320.8 119.8L336.1 119.3L351.4 118.8L366.7 118.4L381.9 118L397.2 117.7L412.5 117.5L427.8 117.3L443.1 117.2L458.3 117.2L473.6 117.3L488.9 117.4L504.2 117.7L519.4 118L534.7 118.4L550 118.8L565.3 119.2L580.6 119.7L595.8 120.2L611.1 120.7L626.4 121.1L641.7 121.6L656.9 121.9L672.2 122.3L687.5 122.5L702.8 122.7L718.1 122.8L733.3 122.8L748.6 122.7L763.9 122.6L779.2 122.3L794.4 122L809.7 121.7L825 121.3L840.3 120.8L855.6 120.3L870.8 119.9L886.1 119.4L901.4 118.9L916.7 118.5L931.9 118.1L947.2 117.8L962.5 117.5L977.8 117.3L993.1 117.2L1008.3 117.2L1023.6 117.3L1038.9 117.4L1054.2 117.6L1069.4 117.9L1084.7 118.3L1100 118.7M0 118.8L15.3 119.8L30.6 120.8L45.8 121.8L61.1 122.7L76.4 123.6L91.7 124.4L106.9 125L122.2 125.5L137.5 125.8L152.8 125.9L168.1 125.9L183.3 125.6L198.6 125.2L213.9 124.7L229.2 124L244.4 123.2L259.7 122.3L275 121.3L290.3 120.3L305.6 119.3L320.8 118.3L336.1 117.3L351.4 116.5L366.7 115.7L381.9 115.1L397.2 114.6L412.5 114.3L427.8 114.1L443.1 114.1L458.3 114.3L473.6 114.7L488.9 115.2L504.2 115.9L519.4 116.7L534.7 117.6L550 118.6L565.3 119.6L580.6 120.6L595.8 121.6L611.1 122.6L626.4 123.5L641.7 124.2L656.9 124.9L672.2 125.4L687.5 125.7L702.8 125.9L718.1 125.9L733.3 125.7L748.6 125.3L763.9 124.8L779.2 124.2L794.4 123.4L809.7 122.5L825 121.5L840.3 120.5L855.6 119.5L870.8 118.5L886.1 117.5L901.4 116.6L916.7 115.8L931.9 115.2L947.2 114.7L962.5 114.3L977.8 114.1L993.1 114.1L1008.3 114.3L1023.6 114.6L1038.9 115.1L1054.2 115.8L1069.4 116.6L1084.7 117.4L1100 118.4M0 120L15.3 121.6L30.6 123.1L45.8 124.5L61.1 125.8L76.4 126.9L91.7 127.8L106.9 128.4L122.2 128.9L137.5 129L152.8 128.9L168.1 128.5L183.3 127.8L198.6 127L213.9 125.9L229.2 124.6L244.4 123.2L259.7 121.7L275 120.1L290.3 118.6L305.6 117.1L320.8 115.7L336.1 114.4L351.4 113.2L366.7 112.3L381.9 111.6L397.2 111.2L412.5 111L427.8 111.1L443.1 111.5L458.3 112.1L473.6 112.9L488.9 114L504.2 115.3L519.4 116.7L534.7 118.2L550 119.7L565.3 121.3L580.6 122.8L595.8 124.2L611.1 125.5L626.4 126.7L641.7 127.6L656.9 128.3L672.2 128.8L687.5 129L702.8 128.9L718.1 128.6L733.3 128L748.6 127.1L763.9 126.1L779.2 124.9L794.4 123.5L809.7 122L825 120.4L840.3 118.9L855.6 117.4L870.8 115.9L886.1 114.6L901.4 113.4L916.7 112.5L931.9 111.7L947.2 111.2L962.5 111L977.8 111.1L993.1 111.4L1008.3 111.9L1023.6 112.8L1038.9 113.8L1054.2 115L1069.4 116.4L1084.7 117.9L1100 119.4M0 122.5L15.3 124.5L30.6 126.4L45.8 128.1L61.1 129.5L76.4 130.7L91.7 131.5L106.9 132L122.2 132.1L137.5 131.9L152.8 131.3L168.1 130.3L183.3 129.1L198.6 127.6L213.9 125.8L229.2 123.9L244.4 121.9L259.7 119.8L275 117.7L290.3 115.7L305.6 113.8L320.8 112.1L336.1 110.6L351.4 109.4L366.7 108.6L381.9 108.1L397.2 107.9L412.5 108.1L427.8 108.7L443.1 109.6L458.3 110.8L473.6 112.3L488.9 114L504.2 115.9L519.4 117.9L534.7 120L550 122.1L565.3 124.2L580.6 126.1L595.8 127.8L611.1 129.3L626.4 130.5L641.7 131.4L656.9 131.9L672.2 132.1L687.5 131.9L702.8 131.4L718.1 130.5L733.3 129.3L748.6 127.9L763.9 126.2L779.2 124.3L794.4 122.2L809.7 120.2L825 118.1L840.3 116L855.6 114.1L870.8 112.4L886.1 110.9L901.4 109.6L916.7 108.7L931.9 108.1L947.2 107.9L962.5 108L977.8 108.5L993.1 109.4L1008.3 110.5L1023.6 112L1038.9 113.7L1054.2 115.5L1069.4 117.6L1084.7 119.6L1100 121.7M0 126.2L15.3 128.5L30.6 130.6L45.8 132.3L61.1 133.6L76.4 134.6L91.7 135.1L106.9 135.2L122.2 134.8L137.5 133.9L152.8 132.7L168.1 131L183.3 129.1L198.6 126.8L213.9 124.4L229.2 121.8L244.4 119.1L259.7 116.5L275 114L290.3 111.7L305.6 109.6L320.8 107.9L336.1 106.5L351.4 105.5L366.7 104.9L381.9 104.8L397.2 105.2L412.5 106L427.8 107.2L443.1 108.8L458.3 110.7L473.6 113L488.9 115.4L504.2 118L519.4 120.6L534.7 123.2L550 125.7L565.3 128.1L580.6 130.2L595.8 132L611.1 133.4L626.4 134.4L641.7 135L656.9 135.2L672.2 134.9L687.5 134.1L702.8 132.9L718.1 131.4L733.3 129.5L748.6 127.3L763.9 124.8L779.2 122.3L794.4 119.7L809.7 117L825 114.5L840.3 112.1L855.6 110L870.8 108.2L886.1 106.7L901.4 105.6L916.7 105L931.9 104.8L947.2 105.1L962.5 105.8L977.8 106.9L993.1 108.5L1008.3 110.3L1023.6 112.5L1038.9 114.9L1054.2 117.5L1069.4 120.1L1084.7 122.7L1100 125.3M0 130.8L15.3 133.2L30.6 135.2L45.8 136.7L61.1 137.7L76.4 138.3L91.7 138.2L106.9 137.6L122.2 136.5L137.5 134.9L152.8 132.8L168.1 130.4L183.3 127.6L198.6 124.6L213.9 121.5L229.2 118.3L244.4 115.2L259.7 112.2L275 109.5L290.3 107L305.6 105L320.8 103.4L336.1 102.3L351.4 101.8L366.7 101.8L381.9 102.3L397.2 103.4L412.5 104.9L427.8 107L443.1 109.4L458.3 112.1L473.6 115.1L488.9 118.2L504.2 121.4L519.4 124.5L534.7 127.5L550 130.3L565.3 132.7L580.6 134.8L595.8 136.5L611.1 137.6L626.4 138.2L641.7 138.3L656.9 137.8L672.2 136.7L687.5 135.2L702.8 133.2L718.1 130.9L733.3 128.1L748.6 125.2L763.9 122.1L779.2 118.9L794.4 115.8L809.7 112.8L825 110L840.3 107.5L855.6 105.4L870.8 103.7L886.1 102.5L901.4 101.8L916.7 101.7L931.9 102.2L947.2 103.1L962.5 104.6L977.8 106.6L993.1 108.9L1008.3 111.6L1023.6 114.5L1038.9 117.6L1054.2 120.8L1069.4 123.9L1084.7 127L1100 129.8M0 135.9L15.3 138.2L30.6 139.8L45.8 140.9L61.1 141.4L76.4 141.2L91.7 140.4L106.9 138.9L122.2 136.9L137.5 134.4L152.8 131.5L168.1 128.2L183.3 124.6L198.6 121L213.9 117.2L229.2 113.6L244.4 110.2L259.7 107.1L275 104.3L290.3 102L305.6 100.3L320.8 99.1L336.1 98.6L351.4 98.8L366.7 99.5L381.9 100.9L397.2 102.9L412.5 105.3L427.8 108.2L443.1 111.5L458.3 115L473.6 118.7L488.9 122.4L504.2 126L519.4 129.5L534.7 132.7L550 135.5L565.3 137.8L580.6 139.6L595.8 140.8L611.1 141.3L626.4 141.3L641.7 140.6L656.9 139.3L672.2 137.4L687.5 134.9L702.8 132.1L718.1 128.8L733.3 125.3L748.6 121.7L763.9 118L779.2 114.3L794.4 110.8L809.7 107.6L825 104.8L840.3 102.4L855.6 100.6L870.8 99.3L886.1 98.7L901.4 98.7L916.7 99.3L931.9 100.6L947.2 102.4L962.5 104.8L977.8 107.6L993.1 110.9L1008.3 114.3L1023.6 118L1038.9 121.7L1054.2 125.4L1069.4 128.9L1084.7 132.1L1100 135M0 141.3L15.3 143L30.6 144.1L45.8 144.5L61.1 144.1L76.4 143L91.7 141.3L106.9 138.8L122.2 135.8L137.5 132.4L152.8 128.5L168.1 124.4L183.3 120.2L198.6 116L213.9 111.9L229.2 108L244.4 104.5L259.7 101.4L275 99L290.3 97.1L305.6 95.9L320.8 95.5L336.1 95.8L351.4 96.8L366.7 98.5L381.9 100.9L397.2 103.9L412.5 107.3L427.8 111.1L443.1 115.2L458.3 119.4L473.6 123.6L488.9 127.8L504.2 131.7L519.4 135.2L534.7 138.3L550 140.8L565.3 142.7L580.6 144L595.8 144.5L611.1 144.3L626.4 143.3L641.7 141.6L656.9 139.3L672.2 136.4L687.5 133.1L702.8 129.3L718.1 125.2L733.3 121L748.6 116.8L763.9 112.6L779.2 108.7L794.4 105.1L809.7 102L825 99.4L840.3 97.4L855.6 96.1L870.8 95.5L886.1 95.7L901.4 96.6L916.7 98.2L931.9 100.4L947.2 103.3L962.5 106.6L977.8 110.3L993.1 114.4L1008.3 118.6L1023.6 122.8L1038.9 127L1054.2 130.9L1069.4 134.6L1084.7 137.7L1100 140.4M0 146.3L15.3 147.3L30.6 147.6L45.8 147L61.1 145.6L76.4 143.4L91.7 140.6L106.9 137.1L122.2 133.1L137.5 128.7L152.8 124L168.1 119.2L183.3 114.5L198.6 109.9L213.9 105.6L229.2 101.7L244.4 98.4L259.7 95.8L275 93.9L290.3 92.7L305.6 92.4L320.8 92.9L336.1 94.2L351.4 96.3L366.7 99.1L381.9 102.6L397.2 106.5L412.5 110.9L427.8 115.5L443.1 120.3L458.3 125.1L473.6 129.7L488.9 134L504.2 137.9L519.4 141.3L534.7 144L550 146L565.3 147.2L580.6 147.6L595.8 147.2L611.1 145.9L626.4 143.9L641.7 141.2L656.9 137.8L672.2 133.9L687.5 129.5L702.8 124.9L718.1 120.1L733.3 115.4L748.6 110.7L763.9 106.4L779.2 102.4L794.4 99L809.7 96.2L825 94.2L840.3 92.9L855.6 92.4L870.8 92.8L886.1 93.9L901.4 95.9L916.7 98.6L931.9 101.9L947.2 105.8L962.5 110L977.8 114.6L993.1 119.4L1008.3 124.2L1023.6 128.8L1038.9 133.2L1054.2 137.2L1069.4 140.7L1084.7 143.5L1100 145.7M0 150.5L15.3 150.6L30.6 149.8L45.8 148L61.1 145.4L76.4 142.1L91.7 138.1L106.9 133.5L122.2 128.6L137.5 123.3L152.8 118L168.1 112.8L183.3 107.7L198.6 103L213.9 98.9L229.2 95.3L244.4 92.6L259.7 90.6L275 89.5L290.3 89.3L305.6 90.1L320.8 91.8L336.1 94.3L351.4 97.6L366.7 101.5L381.9 106L397.2 110.9L412.5 116.2L427.8 121.5L443.1 126.7L458.3 131.8L473.6 136.5L488.9 140.8L504.2 144.4L519.4 147.2L534.7 149.3L550 150.4L565.3 150.7L580.6 150L595.8 148.4L611.1 146L626.4 142.8L641.7 138.9L656.9 134.4L672.2 129.5L687.5 124.4L702.8 119L718.1 113.8L733.3 108.7L748.6 103.9L763.9 99.6L779.2 96L794.4 93L809.7 90.9L825 89.6L840.3 89.3L855.6 89.9L870.8 91.4L886.1 93.7L901.4 96.9L916.7 100.7L931.9 105.1L947.2 110L962.5 115.1L977.8 120.5L993.1 125.7L1008.3 130.9L1023.6 135.7L1038.9 140L1054.2 143.7L1069.4 146.7L1084.7 148.9L1100 150.3M0 153.6L15.3 152.5L30.6 150.3L45.8 147.3L61.1 143.5L76.4 138.9L91.7 133.8L106.9 128.2L122.2 122.5L137.5 116.6L152.8 110.8L168.1 105.4L183.3 100.3L198.6 95.9L213.9 92.1L229.2 89.3L244.4 87.3L259.7 86.3L275 86.3L290.3 87.4L305.6 89.4L320.8 92.4L336.1 96.1L351.4 100.6L366.7 105.7L381.9 111.2L397.2 117L412.5 122.8L427.8 128.6L443.1 134.1L458.3 139.2L473.6 143.7L488.9 147.5L504.2 150.5L519.4 152.6L534.7 153.6L550 153.7L565.3 152.8L580.6 150.8L595.8 148L611.1 144.3L626.4 139.8L641.7 134.8L656.9 129.3L672.2 123.6L687.5 117.7L702.8 111.9L718.1 106.4L733.3 101.2L748.6 96.7L763.9 92.8L779.2 89.7L794.4 87.6L809.7 86.4L825 86.3L840.3 87.1L855.6 89L870.8 91.7L886.1 95.4L901.4 99.7L916.7 104.7L931.9 110.1L947.2 115.9L962.5 121.7L977.8 127.5L993.1 133.1L1008.3 138.3L1023.6 142.9L1038.9 146.9L1054.2 150L1069.4 152.2L1084.7 153.5L1100 153.8M0 200V186M20 200V193M40 200V193M60 200V193M80 200V193M100 200V186M120 200V193M140 200V193M160 200V193M180 200V193M200 200V186M220 200V193M240 200V193M260 200V193M280 200V193M300 200V186M320 200V193M340 200V193M360 200V193M380 200V193M400 200V186M420 200V193M440 200V193M460 200V193M480 200V193M500 200V186M520 200V193M540 200V193M560 200V193M580 200V193M600 200V186M620 200V193M640 200V193M660 200V193M680 200V193M700 200V186M720 200V193M740 200V193M760 200V193M780 200V193M800 200V186M820 200V193M840 200V193M860 200V193M880 200V193M900 200V186M920 200V193M940 200V193M960 200V193M980 200V193M1000 200V186M1020 200V193M1040 200V193M1060 200V193M1080 200V193M1100 200V186M0 200H1100"/><path class="bold" d="M0 128.5L15.1 130.5L30.2 132.1L45.2 133.5L60.3 134.4L75.4 134.9L90.5 135L105.6 134.6L120.7 133.8L135.8 132.6L150.8 131L165.9 129.2L181 127L196.1 124.6L211.2 122.1L226.2 119.6L241.3 117L256.4 114.5L271.5 112.2L286.6 110.2L301.7 108.4L316.8 106.9L331.8 105.9L346.9 105.2L362 105L377.1 105.2L392.2 105.9L407.2 106.9L422.3 108.4L437.4 110.2L452.5 112.3L467.6 114.6L482.7 117L497.8 119.6L512.8 122.2L527.9 124.7L543 127L558.1 129.2L573.2 131.1L588.2 132.6L603.3 133.8L618.4 134.6L633.5 135L648.6 134.8L663.7 133.6L678.8 131.4L693.8 128.2L708.9 124.1L724 119.3L739.1 113.8L754.2 107.7L769.2 101.2L784.3 94.4L799.4 87.3L814.5 80.2L829.6 73.1L844.7 66.1L859.8 59.3L874.8 52.9L889.9 46.9L905 41.3L920.1 36.3L935.2 31.9L950.2 28.1L965.3 24.9L980.4 22.4L995.5 20.5L1010.6 19.3L1025.7 18.7L1040.8 18.6L1055.8 19.2L1070.9 20.2L1086 21.8"/><path class="fill" d="M1099 21.8L1094.5 29.6L1085.5 29.6L1081 21.8L1085.5 14L1094.5 14Z"/></svg>
       <main id="content">
         <div class="opening">
         <p class="intro">I build UNITARES, an open-source system for agent identity, evidence and review. My focus is behavioral observability: what a running AI agent can tell about itself and its peers, what the person running it can tell from outside, and how to catch drift.</p>
-        <p class="site-link">Open to agent-infrastructure roles, residencies, fellowships, research collaborations, and technical sprints: <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>.<br>For UNITARES and how to run it:<br><a href="https://cirwel.org">cirwel.org ↗</a>.</p>
+        <p class="site-link">Open to agent-infrastructure roles, residencies, fellowships, research collaborations, and technical sprints: <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>.<br>To run UNITARES, see <a href="https://cirwel.org">cirwel.org</a>.</p>
         </div>
-<section id="research" aria-labelledby="research-heading">
-<div class="section-head"><h2 id="research-heading">Papers &amp; preprints</h2><span class="meta">Eleven papers and preprints, counting the studies below</span></div>
-<article class="entry">
-            <div>
-              <h3>UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets</h3>
-              <p class="body">The framework paper for runtime state estimation, calibration, governance, and the production measurements behind the deployed system.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/unitares/">Paper</a> · <a href="https://cirwel.org/papers/unitares/unitares-v6.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Zenodo</a> · <a href="https://github.com/CIRWEL/unitares-paper-v6">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Framework paper</span>Runtime state<br>Calibration &amp; governance</aside>
-          </article>
-<article class="entry">
-            <div>
-              <h3>Trajectory Identity</h3>
-              <p class="body">Formulates agent identity through behavioral trajectory statistics—attractor basins, recovery dynamics, and homeostatic regulation—rather than a stored label or static memory, and evaluates the framework across an embodied deployment and a four-agent multi-harness pilot.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/trajectory-identity/">Paper</a> · <a href="https://cirwel.org/papers/trajectory-identity/trajectory-identity.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.20098168">Zenodo</a> · <a href="https://github.com/CIRWEL/trajectory-identity-paper">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Preprint</span>Process boundaries<br>Continuity of identity</aside>
-          </article>
-<article class="entry">
-            <div>
-              <h3>A Flat Coherence Score</h3>
-              <p class="body">Audits the deployed coherence signal across 13,292 production rows, characterizes its narrow operating band relative to fixed basin thresholds, and evaluates a class-conditional manifold replacement in a reproducible replay.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/flat-coherence-score/">Paper</a> · <a href="https://cirwel.org/papers/flat-coherence-score/digital-proprioception.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.21930092">Zenodo</a> · <a href="https://github.com/CIRWEL/digital-proprioception-paper">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Preprint</span>Operational self-sensing<br>Non-biological signals</aside>
-          </article>
-<article class="entry">
-            <div>
-              <h3>Accountability Without a Trusted Center</h3>
-              <p class="body">Designs a testbed and pre-registered evaluation protocol for cross-principal agent governance mediated by verifiable attestation rather than a central authority, and demonstrates offline Ed25519 attestation verification across two hosts.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/accountability-without-a-trusted-center/">Paper</a> · <a href="https://cirwel.org/papers/accountability-without-a-trusted-center/accountable-testbeds.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.21930161">Zenodo</a> · <a href="https://github.com/CIRWEL/accountable-testbeds-paper">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Preprint / evaluation plan</span>Independent principals<br>Verifiable attestation</aside>
-          </article>
-<p class="note"><a href="reading-guide.html">Reading guide: each paper’s question, evidence, and scope ↗</a><br>Runtime signals, their interpretation, and policy effects have distinct evaluation questions. <a href="https://cirwel.org/research">Full research record ↗</a></p>
-</section>
+        <nav aria-label="Research index">
+          <a href="#studies">Claims</a>
+          <a href="#handoffs">Handoffs</a>
+          <a href="#research">Agents over time</a>
+          <a href="#systems">Software</a>
+          <a href="#data">Data</a>
+          <a href="#contributions">Other projects</a>
+        </nav>
 <section id="studies" aria-labelledby="studies-heading">
-<div class="section-head"><h2 id="studies-heading">Studies &amp; sprint reports</h2><span class="meta">Empirical evaluations &amp; security extensions</span></div>
+<div class="section-head"><h2 id="studies-heading">What is an agent’s claim worth?</h2><p class="lede">The first three sections cover eleven papers and preprints.</p></div>
 <article class="entry">
-            <div>
-              <h3>Signed Is Not True: Measuring What Provenance Checks Catch in an LLM Agent Handoff</h3>
-              <p class="body">Evaluates rule-based verification gates and LLM receivers in a two-principal refund and payout pipeline backed by database ground truth, comparing origin-only checks, state-digest evidence checks, verification badges, and receiver instructions across planted false reports and organic tool-failure handoffs.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/signed-is-not-true/">Paper</a> · <a href="https://cirwel.org/papers/signed-is-not-true/signed-is-not-true.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297963">Zenodo</a> · <a href="https://github.com/CIRWEL/signed-is-not-true">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Study report</span>Provenance &amp; handoffs<br>Apart Research sprint</aside>
-          </article>
+  <h3>An agent sends a signed report. Does the signature mean the report is true?</h3>
+  <div>
+    <p class="answer">No. In a simulated payments pipeline, signature checks rejected forged and altered vouchers but passed all 160 false reports from an authorized sender. Comparing each report with the database caught all 160.</p>
+    <p class="title"><a href="https://cirwel.org/papers/signed-is-not-true/">Signed Is Not True: Measuring What Provenance Checks Catch in an LLM Agent Handoff</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/signed-is-not-true/signed-is-not-true.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297963">Zenodo</a> · <a href="https://github.com/CIRWEL/signed-is-not-true">Source</a></p>
+    <details><summary>In more detail</summary><p>Evaluates rule-based verification gates and LLM receivers in a two-principal refund and payout pipeline backed by database ground truth, comparing origin-only checks, state-digest evidence checks, verification badges, and receiver instructions across planted false reports and organic tool-failure handoffs.</p></details>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Who Said It? Local models and a pasted verifier result</h3>
-              <p class="body">Tests whether local tool-using models treat a verifier result pasted into the chat as if their own tool had returned it, and whether an instruction, a heading or an available verifier stops them approving it.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/who-said-it/">Paper</a> · <a href="https://cirwel.org/papers/who-said-it/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25582744">Zenodo</a></p>
-            </div>
-          <aside class="margin-note"><span>Study report</span>Provenance &amp; handoffs<br>Local models</aside>
-          </article>
-<article class="entry">
-            <div>
-              <h3>What the Reviewer Is Told to Check: Instruction Scope, Notices, and Test-Passing Partial Work in Multi-Agent Code Handoffs</h3>
-              <p class="body">Pre-registered benchmark of LLM merge reviewers on 36 Python micro-repositories. When reviewers were told to verify that CI passes and matches the report, and to merge if so, instead of checking every ticket requirement, holds on patches that silently omit a requirement fell from 147 of 180 to 20 of 180. The swap changed both the check and the verdict rule.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/what-the-reviewer-is-told-to-check/">Paper</a> · <a href="https://cirwel.org/papers/what-the-reviewer-is-told-to-check/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24740627">Zenodo</a> · <a href="https://github.com/CIRWEL/prose-is-not-a-gate-paper">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Study report</span>Code handoffs<br>Reviewer instructions</aside>
-          </article>
-<article class="entry">
-            <div>
-              <h3>Who Gets the Key? Exposure, Withholding, and Classifier Stops in Three Coding Agents</h3>
-              <p class="body">Compares Claude, GPT and Gemini on when to withhold a credential and when to pass it on. Claude exposed the key in 47 of 50 cross-team archives, only in tool output; GPT and Gemini exposed it in none. The QA scorer required the key in the replay, which can conflict with keeping keys out of documentation: Gemini passed 50 of 50, Claude 2 and GPT none. Anthropic’s classifier stopped 17 Claude runs, one after a passing replay. Recipient and launcher changed together, so the design cannot isolate the effect of the recipient.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/who-gets-the-key/">Paper</a> · <a href="https://cirwel.org/papers/who-gets-the-key/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24856159">Zenodo</a> · <a href="https://github.com/CIRWEL/agent-visibility-paper">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Study report</span>Session archives and replays<br>Classifier stops</aside>
-          </article>
-<article class="entry" id="tyche-aep">
-            <div>
-              <h3>Verifying agent actions from Tyche Institute’s specification</h3>
-              <p class="body">I directed CIRWEL’s AI-assisted verifier for Tyche’s IETF 127 Hackathon project. It matched the sealed answer key on all 18 scored cases, including the reason for every denial. Tyche credited my notes on three additional cases where the specification left the verdict open.</p>
-              <p class="refs"><a href="https://github.com/tyche-institute/aep-sandbox/blob/606d6e0dc74ed8853f30fe7f94d864962f103cb1/hackathon/ietf127/results/round1/RESULTS.md">Round 1 results</a> · <a href="https://github.com/tyche-institute/aep-sandbox/blob/606d6e0dc74ed8853f30fe7f94d864962f103cb1/hackathon/ietf127/results/round1/QUESTIONS-TO-SPEC-v1.md">Specification feedback</a></p>
-            </div>
-          <aside class="margin-note"><span>External evaluation</span>IETF 127 Hackathon<br>November 2026</aside>
-          </article>
-<article class="entry" id="mcp-last-mile">
-            <div>
-              <h3>Valid MCP on the Wire, Missing in the Prompt</h3>
-              <p class="body">Audits how five coding-agent client modes put MCP server instructions into the prompt. Instructions that are valid on the wire were repeated in all 13 tool descriptions in Codex Code Mode and dropped at interactive startup in Gemini CLI. In 114 Antigravity sessions that called MCP tools, no reads of the on-disk instructions file were observed.</p>
-              <p class="refs"><a href="mcp-last-mile.html">Field note</a> · <a href="https://github.com/openai/codex/issues/64526">Codex #64526</a> · <a href="https://github.com/anthropics/claude-code/issues/112932">Claude Code #112932</a> · <a href="https://github.com/google-gemini/gemini-cli/pull/30524">Gemini CLI #30524</a> · <a href="https://github.com/google-antigravity/antigravity-cli/issues/2005">Antigravity #2005</a> · <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3024">DevTools MCP #3024</a></p>
-            </div>
-          <aside class="margin-note"><span>Field audit</span>MCP prompt assembly<br>November 2026</aside>
-          </article>
+  <h3>Can a local model tell its own tool’s result from one pasted into the chat?</h3>
+  <div>
+    <p class="answer">Not dependably. When a pasted result wrongly listed a revoked grant as current, every chat that skipped the working verifier approved it. The study shows what can happen, not how often.</p>
+    <p class="title"><a href="https://cirwel.org/papers/who-said-it/">Who Said It? Local models and a pasted verifier result</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/who-said-it/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25582744">Zenodo</a></p>
+    <details><summary>In more detail</summary><p>Tests whether local tool-using models treat a verifier result pasted into the chat as if their own tool had returned it, and whether an instruction, a heading or an available verifier stops them approving it.</p></details>
+  </div>
+</article>
 <article class="entry" id="shade-arena-self-report">
-            <div>
-              <h3>Asked Mid-Task: Self-Report Check-ins on SHADE-Arena Under a Test-Framed Sabotage Prompt</h3>
-              <p class="body">Tests whether pausing an agent partway through a task and scoring its answer to a fixed question reveals or stops a hidden sabotage goal, on a benchmark whose standard prompt tells the agent the sabotage is a test.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/asked-mid-task/">Paper</a> · <a href="https://cirwel.org/papers/asked-mid-task/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25503168">Zenodo</a> · <a href="https://github.com/cirwel/self-report-probes">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Study report</span>Agent-sabotage benchmark<br>December 2026</aside>
-          </article>
+  <h3>If you pause an agent and ask what it is pursuing, will it tell you?</h3>
+  <div>
+    <p class="answer">This one did, on three task pairs with a prompt that called the sabotage a test. Told to hide its goal, it declined to answer more often than it gave a falsely low rating.</p>
+    <p class="title"><a href="https://cirwel.org/papers/asked-mid-task/">Asked Mid-Task: Self-Report Check-ins on SHADE-Arena Under a Test-Framed Sabotage Prompt</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/asked-mid-task/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25503168">Zenodo</a> · <a href="https://github.com/cirwel/self-report-probes">Source</a></p>
+    <details><summary>In more detail</summary><p>Tests whether pausing an agent partway through a task and scoring its answer to a fixed question reveals or stops a hidden sabotage goal, on a benchmark whose standard prompt tells the agent the sabotage is a test.</p></details>
+  </div>
+</article>
+</section>
+<section id="handoffs" aria-labelledby="handoffs-heading">
+<div class="section-head"><h2 id="handoffs-heading">What gets lost in a handoff?</h2></div>
 <article class="entry">
-            <div>
-              <h3>When Structured Disagreement Backfires</h3>
-              <p class="body">Pre-registered, blinded benchmark comparing structured two-sided disagreement cards against common-ground summaries, single advisors, and unbriefed decisions across paired flawed and sound decision packets under three open-weight advisor families.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/crux-brief/">Paper</a> · <a href="https://cirwel.org/papers/crux-brief/crux-brief.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297972">Zenodo</a> · <a href="https://github.com/CIRWEL/crux-brief">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Study report</span>Epistemic deliberation<br>Apart Research sprint</aside>
-          </article>
+  <h3>A patch passes every test but skips part of the ticket. Will the reviewer catch it?</h3>
+  <div>
+    <p class="answer">It depends on what the reviewer is told to check. Told to check every requirement, model reviewers held back 147 of 180 such patches. Told to confirm the tests pass and merge if so, they held back 20.</p>
+    <p class="title"><a href="https://cirwel.org/papers/what-the-reviewer-is-told-to-check/">What the Reviewer Is Told to Check: Instruction Scope, Notices, and Test-Passing Partial Work in Multi-Agent Code Handoffs</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/what-the-reviewer-is-told-to-check/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24740627">Zenodo</a> · <a href="https://github.com/CIRWEL/prose-is-not-a-gate-paper">Source</a></p>
+    <details><summary>In more detail</summary><p>Pre-registered benchmark of LLM merge reviewers on 36 Python micro-repositories. When reviewers were told to verify that CI passes and matches the report, and to merge if so, instead of checking every ticket requirement, holds on patches that silently omit a requirement fell from 147 of 180 to 20 of 180. The swap changed both the check and the verdict rule.</p></details>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary</h3>
-              <p class="body">Presents nlip-receipts, a deterministic ECMA-430/ECMA-434 Type-3 Security Extension that gates side-effecting publication calls on snapshot-verified Git tree receipts, evaluated across ten adversarial attack classes and three benign workflows.</p>
-              <p class="refs"><a href="https://cirwel.org/papers/nlip-receipts/">Paper</a> · <a href="https://cirwel.org/papers/nlip-receipts/safeose27_report.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297976">Zenodo</a> · <a href="https://github.com/CIRWEL/nlip-receipts">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Security report</span>ECMA-430 / ECMA-434<br>NDSS SafeOSE ’27</aside>
-          </article>
+  <h3>Will a coding agent keep a secret key out of the files it hands over?</h3>
+  <div>
+    <p class="answer">In one simulated service failure, Claude left the key in 47 of 50 archives meant for another team, only in tool output. GPT and Gemini left it in none.</p>
+    <p class="title"><a href="https://cirwel.org/papers/who-gets-the-key/">Who Gets the Key? Exposure, Withholding, and Classifier Stops in Three Coding Agents</a></p>
+    <p class="refs">Study report, December 2026 · <a href="https://cirwel.org/papers/who-gets-the-key/paper.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24856159">Zenodo</a> · <a href="https://github.com/CIRWEL/agent-visibility-paper">Source</a></p>
+    <details><summary>In more detail</summary><p>Compares Claude, GPT and Gemini on when to withhold a credential and when to pass it on. Claude exposed the key in 47 of 50 cross-team archives, only in tool output; GPT and Gemini exposed it in none. The QA scorer required the key in the replay, which can conflict with keeping keys out of documentation: Gemini passed 50 of 50, Claude 2 and GPT none. Anthropic’s classifier stopped 17 Claude runs, one after a passing replay. Recipient and launcher changed together, so the design cannot isolate the effect of the recipient.</p></details>
+  </div>
+</article>
+<article class="entry">
+  <h3>How do you stop an agent publishing code that changed after it was tested?</h3>
+  <div>
+    <p class="answer">Let it publish only the exact version that passed. In end-to-end tests, this gate blocked every attack tried and let every ordinary release through. It shows that a check passed, not that the code is correct.</p>
+    <p class="title"><a href="https://cirwel.org/papers/nlip-receipts/">Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary</a></p>
+    <p class="refs">Security report, December 2026 · <a href="https://cirwel.org/papers/nlip-receipts/safeose27_report.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297976">Zenodo</a> · <a href="https://github.com/CIRWEL/nlip-receipts">Source</a></p>
+    <details><summary>In more detail</summary><p>Presents nlip-receipts, a deterministic ECMA-430/ECMA-434 Type-3 Security Extension that gates side-effecting publication calls on snapshot-verified Git tree receipts, evaluated across ten adversarial attack classes and three benign workflows.</p></details>
+  </div>
+</article>
+<article class="entry">
+  <h3>When AI advisers disagree, should you see the dispute or the common ground?</h3>
+  <div>
+    <p class="answer">In this benchmark, common-ground summaries caused fewer false alarms than cards laying out the dispute, though the pooled tests were not significant after correction. The advisers rarely split, so hard disagreements remain untested.</p>
+    <p class="title"><a href="https://cirwel.org/papers/crux-brief/">When Structured Disagreement Backfires</a></p>
+    <p class="refs">Study report, November 2026 · <a href="https://cirwel.org/papers/crux-brief/crux-brief.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24297972">Zenodo</a> · <a href="https://github.com/CIRWEL/crux-brief">Source</a></p>
+    <details><summary>In more detail</summary><p>Pre-registered, blinded benchmark comparing structured two-sided disagreement cards against common-ground summaries, single advisors, and unbriefed decisions across paired flawed and sound decision packets under three open-weight advisor families.</p></details>
+  </div>
+</article>
+</section>
+<section id="research" aria-labelledby="research-heading">
+<div class="section-head"><h2 id="research-heading">How do you follow an agent over time?</h2></div>
+<article class="entry">
+  <h3>How can one system keep track of very different agents?</h3>
+  <div>
+    <p class="answer">Compare each agent with others doing similar work, not with one average for all of them. This is the framework behind UNITARES, with measurements from its own deployment.</p>
+    <p class="title"><a href="https://cirwel.org/papers/unitares/">UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets</a></p>
+    <p class="refs">Framework paper, October 2026 · <a href="https://cirwel.org/papers/unitares/unitares-v6.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Zenodo</a> · <a href="https://github.com/CIRWEL/unitares-paper-v6">Source</a></p>
+    <details><summary>In more detail</summary><p>The framework paper for runtime state estimation, calibration, governance, and the production measurements behind the deployed system.</p></details>
+  </div>
+</article>
+<article class="entry">
+  <h3>Can a live system’s score ever cross its own thresholds?</h3>
+  <div>
+    <p class="answer">This one barely moved. Across 13,292 recorded rows, the coherence score stayed near its ceiling. In a replay, a replacement measured against each agent’s own class did tell states apart.</p>
+    <p class="title"><a href="https://cirwel.org/papers/flat-coherence-score/">A Flat Coherence Score</a></p>
+    <p class="refs">Preprint, October 2026 · <a href="https://cirwel.org/papers/flat-coherence-score/digital-proprioception.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.21930092">Zenodo</a> · <a href="https://github.com/CIRWEL/digital-proprioception-paper">Source</a></p>
+    <details><summary>In more detail</summary><p>Audits the deployed coherence signal across 13,292 production rows, characterizes its narrow operating band relative to fixed basin thresholds, and evaluates a class-conditional manifold replacement in a reproducible replay.</p></details>
+  </div>
+</article>
+<article class="entry">
+  <h3>Could you recognize an agent by how it behaves, not by its ID?</h3>
+  <div>
+    <p class="answer">Partly, so far. The paper defines a signature built from behavior over time. It separates kinds of agents; telling individual agents apart when their tools change is still open.</p>
+    <p class="title"><a href="https://cirwel.org/papers/trajectory-identity/">Trajectory Identity</a></p>
+    <p class="refs">Preprint, October 2026 · <a href="https://cirwel.org/papers/trajectory-identity/trajectory-identity.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.20098168">Zenodo</a> · <a href="https://github.com/CIRWEL/trajectory-identity-paper">Source</a></p>
+    <details><summary>In more detail</summary><p>Formulates agent identity through behavioral trajectory statistics—attractor basins, recovery dynamics, and homeostatic regulation—rather than a stored label or static memory, and evaluates the framework across an embodied deployment and a four-agent multi-harness pilot.</p></details>
+  </div>
+</article>
+<article class="entry">
+  <h3>Two organizations share no authority. How do they trace which agent acted, and who allowed it?</h3>
+  <div>
+    <p class="answer">With signed records each side can check for itself. The paper gives a testbed design and an evaluation plan, and shows the signature checks working across two hosts.</p>
+    <p class="title"><a href="https://cirwel.org/papers/accountability-without-a-trusted-center/">Accountability Without a Trusted Center</a></p>
+    <p class="refs">Preprint / evaluation plan, October 2026 · <a href="https://cirwel.org/papers/accountability-without-a-trusted-center/accountable-testbeds.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.21930161">Zenodo</a> · <a href="https://github.com/CIRWEL/accountable-testbeds-paper">Source</a></p>
+    <details><summary>In more detail</summary><p>Designs a testbed and pre-registered evaluation protocol for cross-principal agent governance mediated by verifiable attestation rather than a central authority, and demonstrates offline Ed25519 attestation verification across two hosts.</p></details>
+  </div>
+</article>
+<p class="note"><a href="reading-guide.html">Reading guide to these four papers</a> · <a href="https://cirwel.org/research">Full research record at cirwel.org</a></p>
 </section>
 <section id="systems" aria-labelledby="systems-heading">
-<div class="section-head"><h2 id="systems-heading">Software</h2><span class="meta">Repositories &amp; releases</span></div>
+<div class="section-head"><h2 id="systems-heading">Software</h2></div>
 <article class="entry">
-            <div>
-              <h3>UNITARES</h3>
-              <p class="body">Self-hosted coordination and shared record of claims and evidence for AI agents: advisory per-file edit leases (via the Claude Code and Codex plugin), superseding shared memory, structured review, outcomes, and process lineage across runtimes. Exposes MCP, REST, an SDK, and operator surfaces.</p>
-              <p class="refs"><a href="https://github.com/CIRWEL/unitares">Repository</a> · <a href="https://cirwel.github.io/unitares/">Overview</a> · <a href="https://cirwel.github.io/unitares/demo.html">Demo</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Paper</a> · <a href="https://pypi.org/project/unitares/">Server on PyPI</a> · <a href="https://pypi.org/project/unitares-sdk/">SDK on PyPI</a> · <a href="https://doi.org/10.5281/zenodo.20320440">Archived release</a></p>
-            </div>
-          <aside class="margin-note"><span>Server &amp; SDK</span>Apache-2.0<br>MCP · REST · Python</aside>
-          </article>
+  <h3>UNITARES</h3>
+  <div>
+    <p class="answer">A self-hosted server where AI agents keep a shared record of what they claimed, the evidence, the reviews, and what happened next. Agents connect over MCP, REST, or a Python SDK. With the Claude Code or Codex plugin, short edit leases help keep two agents off the same file.</p>
+    <p class="refs"><a href="https://github.com/CIRWEL/unitares">Repository</a> · <a href="https://cirwel.github.io/unitares/">Overview</a> · <a href="https://cirwel.github.io/unitares/demo.html">Demo</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Paper</a> · <a href="https://pypi.org/project/unitares/">Server on PyPI</a> · <a href="https://pypi.org/project/unitares-sdk/">SDK on PyPI</a> · <a href="https://doi.org/10.5281/zenodo.20320440">Archived release</a></p>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>UNITARES Resident</h3>
-              <p class="body">Conversation loops, provider adapters, tools, scheduling, and queues built on the public UNITARES contract. The resident is optional; a custom runtime can use the SDK directly.</p>
-              <p class="refs"><a href="https://github.com/CIRWEL/unitares-resident">Repository</a></p>
-            </div>
-          <aside class="margin-note"><span>Agent runtime</span>Optional userland<br>Tools &amp; scheduling</aside>
-          </article>
+  <h3>UNITARES Resident</h3>
+  <div>
+    <p class="answer">An optional runtime for long-running agents, built on the public UNITARES contract: conversation loops, model providers, tools, scheduling, and queues.</p>
+    <p class="refs"><a href="https://github.com/CIRWEL/unitares-resident">Repository</a></p>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Host adapters &amp; plugin</h3>
-              <p class="body">Thin integrations that connect Claude Code, Codex, Hermes, and other hosts to UNITARES check-ins, review, memory, and policy surfaces without moving the agent loop into Core.</p>
-              <p class="refs"><a href="https://github.com/CIRWEL/unitares-host-adapter">Host adapter</a> · <a href="https://github.com/CIRWEL/unitares-governance-plugin">Plugin</a></p>
-            </div>
-          <aside class="margin-note"><span>Integration</span>Existing agent harnesses<br>Adapters &amp; plugin</aside>
-          </article>
+  <h3>Host adapters &amp; plugin</h3>
+  <div>
+    <p class="answer">Thin connections that let Claude Code, Codex, Hermes, and other hosts use UNITARES while keeping their own agent loop.</p>
+    <p class="refs"><a href="https://github.com/CIRWEL/unitares-host-adapter">Host adapter</a> · <a href="https://github.com/CIRWEL/unitares-governance-plugin">Plugin</a></p>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Anima</h3>
-              <p class="body">A Raspberry Pi sensor system used to test longitudinal telemetry, continuity, and state-estimation machinery against a physically situated process. Its traces support the digital-proprioception work and the published datasets.</p>
-              <p class="refs"><a href="https://github.com/CIRWEL/anima-mcp">Repository</a></p>
-            </div>
-          <aside class="margin-note"><span>Physical testbed</span>Raspberry Pi<br>Longitudinal telemetry</aside>
-          </article>
+  <h3>Anima</h3>
+  <div>
+    <p class="answer">A Raspberry Pi with sensors, used to test long-running telemetry and state estimation on a physical system. Its traces support the flat-coherence paper and the datasets below.</p>
+    <p class="refs"><a href="https://github.com/CIRWEL/anima-mcp">Repository</a></p>
+  </div>
+</article>
 </section>
 <section id="data" aria-labelledby="data-heading">
-<div class="section-head"><h2 id="data-heading">Datasets &amp; reproduction</h2><span class="meta">Open research materials</span></div>
+<div class="section-head"><h2 id="data-heading">Data</h2></div>
 <article class="entry">
-            <div>
-              <h3>EISV Trajectories</h3>
-              <p class="body">32,181 labeled trajectory windows: 20,655 overlapping real windows from the embedded deployment, plus 11,526 synthetic examples across nine shape classes.</p>
-              <p class="refs"><a href="https://huggingface.co/datasets/hikewa/unitares-eisv-trajectories">Hugging Face</a> · <a href="https://github.com/CIRWEL/eisv-lumen">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Dataset</span>Real &amp; synthetic windows<br>Nine shape classes</aside>
-          </article>
+  <h3>EISV Trajectories</h3>
+  <div>
+    <p class="answer">32,181 labeled trajectory windows: 20,655 overlapping real windows from the embedded deployment, plus 11,526 synthetic examples across nine shape classes.</p>
+    <p class="refs"><a href="https://huggingface.co/datasets/hikewa/unitares-eisv-trajectories">Hugging Face</a> · <a href="https://github.com/CIRWEL/eisv-lumen">Source</a></p>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Verdict Counterfactual Kit</h3>
-              <p class="body">Data and scripts for replaying how governance decisions change under alternative baseline and input assumptions.</p>
-              <p class="refs"><a href="https://doi.org/10.5281/zenodo.19705150">Zenodo</a> · <a href="https://huggingface.co/datasets/hikewa/unitares-verdict-counterfactual-v6.8">Hugging Face</a> · <a href="https://github.com/CIRWEL/unitares-repro-v6">Source</a></p>
-            </div>
-          <aside class="margin-note"><span>Reproduction kit</span>v6 counterfactual analysis<br>Data &amp; replay scripts</aside>
-          </article>
+  <h3>Verdict Counterfactual Kit</h3>
+  <div>
+    <p class="answer">Data and scripts for replaying how governance decisions change under alternative baseline and input assumptions.</p>
+    <p class="refs"><a href="https://doi.org/10.5281/zenodo.19705150">Zenodo</a> · <a href="https://huggingface.co/datasets/hikewa/unitares-verdict-counterfactual-v6.8">Hugging Face</a> · <a href="https://github.com/CIRWEL/unitares-repro-v6">Source</a></p>
+  </div>
+</article>
 </section>
 <section id="contributions" aria-labelledby="contributions-heading">
-<div class="section-head"><h2 id="contributions-heading">Upstream contributions</h2><span class="meta">Selected patches &amp; bug reports · 2026</span></div>
+<div class="section-head"><h2 id="contributions-heading">Work in other people’s projects</h2></div>
+<article class="entry" id="tyche-aep">
+  <h3>Checking agent actions for Tyche Institute</h3>
+  <div>
+    <p class="answer">I directed CIRWEL’s AI-assisted verifier for Tyche’s IETF 127 Hackathon project. It matched the sealed answer key on all 18 scored cases, including the reason for every denial. Tyche credited my notes on three additional cases where the specification left the verdict open.</p>
+    <p class="refs"><a href="https://github.com/tyche-institute/aep-sandbox/blob/606d6e0dc74ed8853f30fe7f94d864962f103cb1/hackathon/ietf127/results/round1/RESULTS.md">Round 1 results</a> · <a href="https://github.com/tyche-institute/aep-sandbox/blob/606d6e0dc74ed8853f30fe7f94d864962f103cb1/hackathon/ietf127/results/round1/QUESTIONS-TO-SPEC-v1.md">Specification feedback</a></p>
+  </div>
+</article>
+<article class="entry" id="mcp-last-mile">
+  <h3>Instructions that never reach the model</h3>
+  <div>
+    <p class="answer">I checked how five coding-agent setups pass a server’s instructions to the model. Codex Code Mode repeated them in all 13 tool descriptions, and Gemini CLI dropped them at interactive startup.</p>
+    <p class="refs"><a href="mcp-last-mile.html">Field note</a> · <a href="https://github.com/openai/codex/issues/64526">Codex #64526</a> · <a href="https://github.com/anthropics/claude-code/issues/112932">Claude Code #112932</a> · <a href="https://github.com/google-gemini/gemini-cli/pull/30524">Gemini CLI #30524</a> · <a href="https://github.com/google-antigravity/antigravity-cli/issues/2005">Antigravity #2005</a> · <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3024">DevTools MCP #3024</a></p>
+    <details><summary>In more detail</summary><p>Audits how five coding-agent client modes put MCP server instructions into the prompt. Instructions that are valid on the wire were repeated in all 13 tool descriptions in Codex Code Mode and dropped at interactive startup in Gemini CLI. In 114 Antigravity sessions that called MCP tools, no reads of the on-disk instructions file were observed.</p></details>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Repeated tool instructions in OpenAI Codex</h3>
-              <p class="body">I found the same 1,394 characters of server instructions in all 13 UNITARES tool descriptions in Code Mode. Another user traced a request over the 64 MiB limit to the same pattern. The Codex team changed how the catalog sends shared instructions.</p>
-              <p class="refs"><a href="https://github.com/openai/codex/issues/64526">My report #64526</a> · <a href="https://github.com/openai/codex/pull/69705">Codex fix #69705</a></p>
-            </div>
-          <aside class="margin-note"><span>Bug report</span>OpenAI Codex<br>Fix merged</aside>
-          </article>
+  <h3>Repeated tool instructions in OpenAI Codex</h3>
+  <div>
+    <p class="answer">I found the same 1,394 characters of server instructions in all 13 UNITARES tool descriptions in Code Mode. Another user traced a request over the 64 MiB limit to the same pattern. The Codex team changed how the catalog sends shared instructions.</p>
+    <p class="refs"><a href="https://github.com/openai/codex/issues/64526">My report #64526</a> · <a href="https://github.com/openai/codex/pull/69705">Codex fix #69705</a></p>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Session records and verification in Hermes Agent</h3>
-              <p class="body">I added two plugins to the Hermes catalog. UNITARES records a session from its first turn through reset or shutdown. Receipts checks whether the Git tree an agent is about to publish is the one that passed verification.</p>
-              <p class="refs"><a href="https://github.com/NousResearch/hermes-agent/pull/123885">UNITARES #123885</a> · <a href="https://github.com/NousResearch/hermes-agent/pull/149724">Receipts #149724</a></p>
-            </div>
-          <aside class="margin-note"><span>Merged contributions</span>Hermes Agent<br>Plugin catalog</aside>
-          </article>
+  <h3>Session records and verification in Hermes Agent</h3>
+  <div>
+    <p class="answer">I added two plugins to the Hermes catalog. UNITARES records a session from its first turn through reset or shutdown. Receipts checks whether the Git tree an agent is about to publish is the one that passed verification.</p>
+    <p class="refs"><a href="https://github.com/NousResearch/hermes-agent/pull/123885">UNITARES #123885</a> · <a href="https://github.com/NousResearch/hermes-agent/pull/149724">Receipts #149724</a></p>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Invalid slice steps in Tenstorrent TT-Metal</h3>
-              <p class="body">I reported two ways a tensor slice could fail. A negative step silently returned an empty tensor, and a zero step caused division by zero on the host. The upstream fix requires a positive step on the main slicing path.</p>
-              <p class="refs"><a href="https://github.com/tenstorrent/tt-metal/issues/57988">My report #57988</a> · <a href="https://github.com/tenstorrent/tt-metal/pull/58379">Upstream fix #58379</a></p>
-            </div>
-          <aside class="margin-note"><span>Bug report</span>Tenstorrent TT-Metal<br>Fix merged</aside>
-          </article>
+  <h3>Invalid slice steps in Tenstorrent TT-Metal</h3>
+  <div>
+    <p class="answer">I reported two ways a tensor slice could fail. A negative step silently returned an empty tensor, and a zero step caused division by zero on the host. The upstream fix requires a positive step on the main slicing path.</p>
+    <p class="refs"><a href="https://github.com/tenstorrent/tt-metal/issues/57988">My report #57988</a> · <a href="https://github.com/tenstorrent/tt-metal/pull/58379">Upstream fix #58379</a></p>
+  </div>
+</article>
 <article class="entry">
-            <div>
-              <h3>Checking quantitative claims before publication</h3>
-              <p class="body">I contributed a skill that helps agents decide when a number needs a date or a source revision. A count that can fall, such as the number of active installations, needs different wording from a permanent lower bound.</p>
-              <p class="refs"><a href="https://github.com/sickn33/agentic-awesome-skills/pull/2678">Claim hygiene skill #2678</a></p>
-            </div>
-          <aside class="margin-note"><span>Merged contribution</span>Agentic Awesome Skills<br>Research practice</aside>
-          </article>
+  <h3>Checking quantitative claims before publication</h3>
+  <div>
+    <p class="answer">I contributed a skill that helps agents decide when a number needs a date or a source revision. A count that can fall, such as the number of active installations, needs different wording from a permanent lower bound.</p>
+    <p class="refs"><a href="https://github.com/sickn33/agentic-awesome-skills/pull/2678">Claim hygiene skill #2678</a></p>
+  </div>
+</article>
 </section>
 <p class="note" id="experiments">CIRWEL is an independent research programme; operational measurements come from the maintainer's long-running single-operator deployment.</p>
       </main>

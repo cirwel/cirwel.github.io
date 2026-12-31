@@ -12,13 +12,17 @@ The page is set in **Engraved Instrument**, the same house style as
 `#7A1F1F`, Bodoni Moda for display, EB Garamond for reading, JetBrains Mono for
 data. Hairline rules, no border-radius, no cards.
 
-The layout is a compact personal research index, distinct from the UNITARES
-presentation at cirwel.org. An asymmetric typographic nameplate introduces
-Kenny Wang; numbered bibliography entries pair readable titles and abstracts
-with factual margin notes about publication type and subject. Papers come first,
-followed by software and datasets. On mobile, margin notes move below their
-entries and contact links sit beside the short biography. Publication and release links
-use concept DOIs so readers can reach current revisions.
+The index is organized by question. Each paper entry opens with the question it
+asks, in everyday words, beside a short answer that keeps the study's limits.
+The formal title, links, and original technical summary (under "In more detail")
+follow. Concrete studies come first, then theory, software, data, and work in
+other projects. When a paper changes, check its short answer against the new
+abstract. On mobile the answer moves below the question.
+
+One engraved drawing, a line leaving its band, illustrates drift. It is
+decorative and shows no data. Reading text is EB Garamond at 16px or larger.
+Title links and Zenodo links reach current revisions; Zenodo links use concept
+DOIs.
 
 Shared typography and colors provide family resemblance; the index does not
 reuse the main site's product hero, decorative seals, or deployment statistics.
