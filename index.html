@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://cirwel.github.io/">
   <link rel="icon" href="assets/favicon-hex.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15110D" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#102F2B" media="(prefers-color-scheme: dark)">
 
   <!-- Which impression to pull, settled before first paint so a reader who
        asked for one never sees the other flash first. With no stored choice
@@ -24,8 +24,8 @@
         document.documentElement.setAttribute('data-theme', i);
         var m = document.querySelectorAll('meta[name="theme-color"]');
         if (m.length >= 2) {
-          m[0].setAttribute('content', i === 'dark' ? '#15110D' : '#F5F1E8');
-          m[1].setAttribute('content', i === 'light' ? '#F5F1E8' : '#15110D');
+          m[0].setAttribute('content', i === 'dark' ? '#102F2B' : '#F5F1E8');
+          m[1].setAttribute('content', i === 'light' ? '#F5F1E8' : '#102F2B');
         }
       }
     } catch (e) {}
@@ -95,19 +95,9 @@
     }
 
     /* ---------------------------------------------------------------------
-       TWO IMPRESSIONS OF ONE PLATE
-       Light is the house register: a copperplate line engraving pulled on laid
-       cream. Dark is not that inverted — it is the same plate pulled as a
-       MEZZOTINT, the intaglio process that works dark-to-light, grounding the
-       plate to print solid and burnishing the lights back out of it.
-
-       The dark set is deliberately NOT ratio-parity with the light set. A
-       screen is emissive, not reflective, so light glyphs bloom into their
-       counters and light hairlines read thinner than dark ones on paper. Body
-       ink therefore comes DOWN (12.5:1, about 0.78x cream's 16:1) and drawn
-       marks come UP (rules 2.2:1, about 1.36x cream's 1.6:1). No red reaches
-       oxblood's 9.1:1 on this ground without washing into salmon or orange, so
-       the accent role switches at night to verdigris (#7FAFA2, 7.7:1).
+       TWO THEMES
+       Light is oxblood ink on cream. Dark is a green ground with copper as
+       the only accent, like the plate behind a print.
 
        Mirrored from cirwel-site's tailwind.config.mjs and global.css.
        scripts/check-index.py leg E asserts every token there appears here.
@@ -139,47 +129,33 @@
        explicit choice win over the system preference in both directions. */
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-      --cream:   #15110D;  /* bistre-black ground */
-      --ink:     #DBD2BF;  /* 12.5:1, DOWN from cream's 16:1 — light text
-                              blooms, so parity here reads as glare */
-      --oxblood: #7FAFA2;  /* verdigris, 7.7:1. The accent role, filled at night
-                              by the pigment that suits the ground. #7A1F1F here
-                              is 2:1 and vanishes. No gold token: it was
-                              pumpkin and carried no markup. */
-      --stone:   #A89F90;  /* 7.2:1, near cream's 6.6:1 */
-      --sepia:   #554A3C;  /* 2.2:1, UP from cream's 1.6:1 — a light hairline
-                              on a dark ground reads thinner than the reverse */
+      --cream:   #102F2B;
+      --ink:     #E8DEC8;
+      --oxblood: #E8A074;
+      --stone:   #ABC0B3;
+      --sepia:   #426B61;
 
       --grain-opacity: 0.05;
       --grain-blend: screen;
-      /* On a mezzotint ground the tooth is what catches the light, so the
-         specks lighten rather than darken. */
       --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.80 0 0 0 0 0.68 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      --rule-soft: rgb(127 175 162 / 0.35);
-      --running-head-bg: rgb(21 17 13 / 0.94);
+      --rule-soft: rgb(232 160 116 / 0.35);
+      --running-head-bg: rgb(16 47 43 / 0.94);
       color-scheme: dark;
       }
     }
 
     :root[data-theme="dark"] {
-      --cream:   #15110D;  /* bistre-black ground */
-      --ink:     #DBD2BF;  /* 12.5:1, DOWN from cream's 16:1 — light text
-                              blooms, so parity here reads as glare */
-      --oxblood: #7FAFA2;  /* verdigris, 7.7:1. The accent role, filled at night
-                              by the pigment that suits the ground. #7A1F1F here
-                              is 2:1 and vanishes. No gold token: it was
-                              pumpkin and carried no markup. */
-      --stone:   #A89F90;  /* 7.2:1, near cream's 6.6:1 */
-      --sepia:   #554A3C;  /* 2.2:1, UP from cream's 1.6:1 — a light hairline
-                              on a dark ground reads thinner than the reverse */
+      --cream:   #102F2B;
+      --ink:     #E8DEC8;
+      --oxblood: #E8A074;
+      --stone:   #ABC0B3;
+      --sepia:   #426B61;
 
       --grain-opacity: 0.05;
       --grain-blend: screen;
-      /* On a mezzotint ground the tooth is what catches the light, so the
-         specks lighten rather than darken. */
       --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.80 0 0 0 0 0.68 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      --rule-soft: rgb(127 175 162 / 0.35);
-      --running-head-bg: rgb(21 17 13 / 0.94);
+      --rule-soft: rgb(232 160 116 / 0.35);
+      --running-head-bg: rgb(16 47 43 / 0.94);
       color-scheme: dark;
     }
 
@@ -544,8 +520,8 @@
         else document.documentElement.removeAttribute('data-theme');
         var m = document.querySelectorAll('meta[name="theme-color"]');
         if (m.length >= 2) {
-          m[0].setAttribute('content', v === 'dark' ? '#15110D' : '#F5F1E8');
-          m[1].setAttribute('content', v === 'light' ? '#F5F1E8' : '#15110D');
+          m[0].setAttribute('content', v === 'dark' ? '#102F2B' : '#F5F1E8');
+          m[1].setAttribute('content', v === 'light' ? '#F5F1E8' : '#102F2B');
         }
         if (text) text.textContent = state.charAt(0).toUpperCase() + state.slice(1);
         btn.setAttribute('aria-label', says[state]);
