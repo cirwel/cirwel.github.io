@@ -13,14 +13,16 @@ The page is set in **Engraved Instrument**, the same house style as
 data. Hairline rules, no border-radius, no cards.
 
 The index is organized by question. Each paper entry opens with the question it
-asks, in everyday words, beside a short answer that keeps the study's limits.
+asks, in everyday words, beside a short answer that keeps the study's limits. The
+answer opens with a few words in the accent color; they must be true on their own.
 The paper's title, links, and original technical summary (under "In more detail")
 follow. Concrete studies come first, then theory, software, data, and work in
 other projects. When a paper changes, check its short answer against the new
 abstract. On mobile the answer moves below the question.
 
-One engraved drawing, a line leaving its band, illustrates drift. It is
-decorative and shows no data. Reading text is EB Garamond at 16px or larger.
+Engraved drawings mark the page and each section: a line leaving its band at the
+top, then one small mark per section heading. They are decorative and show no
+data, so none should look like a chart of results. Reading text is EB Garamond at 16px or larger.
 Title links and Zenodo links reach current revisions; Zenodo links use concept
 DOIs.
 
