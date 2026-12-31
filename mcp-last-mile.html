@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://cirwel.github.io/mcp-last-mile.html">
   <link rel="icon" href="assets/favicon-hex.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15110D" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#102F2B" media="(prefers-color-scheme: dark)">
   <script>
     try {
       var i = localStorage.getItem('cirwel-impression');
@@ -20,8 +20,8 @@
         document.documentElement.setAttribute('data-theme', i);
         var m = document.querySelectorAll('meta[name="theme-color"]');
         if (m.length >= 2) {
-          m[0].setAttribute('content', i === 'dark' ? '#15110D' : '#F5F1E8');
-          m[1].setAttribute('content', i === 'light' ? '#F5F1E8' : '#15110D');
+          m[0].setAttribute('content', i === 'dark' ? '#102F2B' : '#F5F1E8');
+          m[1].setAttribute('content', i === 'light' ? '#F5F1E8' : '#102F2B');
         }
       }
     } catch (e) {}
@@ -99,23 +99,23 @@
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --cream:   #15110D;
-        --ink:     #DBD2BF;
-        --oxblood: #7FAFA2;
-        --stone:   #A89F90;
-        --sepia:   #554A3C;
-        --rule-soft: rgb(127 175 162 / 0.35);
+        --cream:   #102F2B;
+        --ink:     #E8DEC8;
+        --oxblood: #E8A074;
+        --stone:   #ABC0B3;
+        --sepia:   #426B61;
+        --rule-soft: rgb(232 160 116 / 0.35);
         color-scheme: dark;
       }
     }
 
     :root[data-theme="dark"] {
-      --cream:   #15110D;
-      --ink:     #DBD2BF;
-      --oxblood: #7FAFA2;
-      --stone:   #A89F90;
-      --sepia:   #554A3C;
-      --rule-soft: rgb(127 175 162 / 0.35);
+      --cream:   #102F2B;
+      --ink:     #E8DEC8;
+      --oxblood: #E8A074;
+      --stone:   #ABC0B3;
+      --sepia:   #426B61;
+      --rule-soft: rgb(232 160 116 / 0.35);
       color-scheme: dark;
     }
 
@@ -338,8 +338,8 @@
         else document.documentElement.removeAttribute('data-theme');
         var m = document.querySelectorAll('meta[name="theme-color"]');
         if (m.length >= 2) {
-          m[0].setAttribute('content', v === 'dark' ? '#15110D' : '#F5F1E8');
-          m[1].setAttribute('content', v === 'light' ? '#F5F1E8' : '#15110D');
+          m[0].setAttribute('content', v === 'dark' ? '#102F2B' : '#F5F1E8');
+          m[1].setAttribute('content', v === 'light' ? '#F5F1E8' : '#102F2B');
         }
         if (text) text.textContent = state.charAt(0).toUpperCase() + state.slice(1);
         btn.setAttribute('aria-label', says[state]);
