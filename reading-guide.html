@@ -253,7 +253,7 @@
         <div class="section-head"><span class="label">01 · Instrument audit</span><h2 id="flat-heading">A Flat Coherence Score</h2></div>
         <p class="question">What information did one deployed score retain, and what did it contribute at the thresholds where it was used?</p>
         <dl class="record">
-          <dt>Evidence</dt><dd>Two frozen production windows (13,292 rows) and a reproducible basin-label replay showing that the legacy coherence score stayed concentrated near its ceiling while a class-conditional manifold replacement separated regime assignments.</dd>
+          <dt>Evidence</dt><dd>Two frozen production windows (13,292 rows in the first) and a reproducible basin-label replay. In the first window the legacy coherence score stayed between 0.447 and 0.499 (1st to 99th percentile), so it almost never decided a basin. A class-conditional replacement changed 28.8% of the recomputed labels, all downward.</dd>
           <dt>Scope</dt><dd>Evaluates classification sensitivity in replay; downstream policy and task-outcome effects are tracked in the server’s evidence ledger.</dd>
         </dl>
         <p class="refs"><a href="https://doi.org/10.5281/zenodo.23337714">Read v2.0.1</a> · <a href="https://github.com/cirwel/digital-proprioception-paper/tree/paper-v2.0.1">Source and reproduction</a></p>
