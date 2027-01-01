@@ -9,6 +9,11 @@
   <meta property="og:description" content="Four papers, their evidence, and their open questions. Read EISV as a runtime instrument with distinct measurement and policy claims.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://cirwel.github.io/reading-guide.html">
+  <meta property="og:image" content="https://cirwel.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kenny Wang, independent researcher. A line drifts out of a band of engraved strands.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://cirwel.github.io/reading-guide.html">
   <link rel="icon" href="assets/favicon-hex.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
@@ -158,44 +163,50 @@
     
     * { box-sizing: border-box; }
     html { scroll-padding-top: 2rem; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font: 20px/1.5 var(--serif); }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 18px/1.48 var(--serif); }
     a { color: var(--oxblood); text-decoration-thickness: 1px; text-underline-offset: .2em; }
     a:hover { text-decoration-thickness: 2px; }
     :focus-visible { outline: 2px solid var(--oxblood); outline-offset: 5px; }
-    .shell { max-width: 980px; margin: auto; padding: 0 48px; }
+    .shell { max-width: 860px; margin: auto; padding: 0 40px; }
     .masthead { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink); padding: 18px 0; }
-    .masthead, .label, .refs, nav, footer { font: 11px/1.7 var(--mono); }
+    .masthead, .label, .refs, nav, footer { font: 16px/1.5 var(--serif); }
     .masthead a { text-decoration: none; color: var(--ink); }
-    #impression { display: none; align-items: center; gap: 0.42em; color: var(--stone); background: transparent; border: 0; padding: 8px 0 8px 12px; cursor: pointer; font: 11px/1 var(--mono); min-height: 44px; }
+    #impression { display: none; align-items: center; gap: 0.42em; color: var(--stone); background: transparent; border: 0; padding: 8px 0 8px 12px; cursor: pointer; font: 16px/1.4 var(--serif); min-height: 44px; }
     .js #impression { display: inline-flex; }
     #impression:hover { color: var(--oxblood); }
-    #impression [data-impression-state] { min-width: 4.2ch; text-align: left; }
-    header { padding: 46px 0 30px; }
-    .label { color: var(--stone); text-transform: uppercase; letter-spacing: .07em; }
-    h1 { font: 400 clamp(50px, 7vw, 80px)/1.04 var(--display); letter-spacing: -.03em; margin: 20px 0 28px; }
-    .lead { font-size: 26px; line-height: 1.35; }
+    #impression [data-impression-state] { min-width: 2.6em; text-align: left; }
+    header { padding: 26px 0 20px; }
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+    .mark { flex: none; width: 240px; height: 84px; color: var(--oxblood); }
+    .mark path { vector-effect: non-scaling-stroke; }
+    .fine { stroke-width: .6; opacity: .75; }
+    .dash { stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .bold { stroke-width: 1.4; }
+    .fill { fill: currentColor; }
+    .label { color: var(--stone); font-style: italic; margin: 0; }
+    h1 { font: 400 clamp(36px, 4.6vw, 48px)/1.1 var(--display); letter-spacing: -.03em; margin: 6px 0 14px; }
+    .lead { font-size: 20px; line-height: 1.4; }
     p { max-width: 70ch; margin: 1em 0; }
     nav { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-top: 18px; }
-    section { padding: 28px 0 30px; border-top: 1px solid var(--sepia); }
-    .section-head { margin-bottom: 20px; }
-    h2 { font: 400 35px/1.2 var(--display); letter-spacing: -.02em; margin: 8px 0 0; }
-    .question { color: var(--oxblood); font-size: 23px; line-height: 1.35; }
-    dl { margin: 22px 0; }
-    .signals, .record { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 14px 22px; }
-    dt { font: 12px/1.8 var(--mono); padding-top: 3px; color: var(--oxblood); }
+    section { padding: 18px 0 20px; border-top: 1px solid var(--sepia); }
+    .section-head { margin-bottom: 10px; }
+    h2 { font: 400 28px/1.2 var(--display); letter-spacing: -.02em; margin: 2px 0 0; }
+    .question { color: var(--oxblood); font-size: 20px; font-style: italic; line-height: 1.35; margin: .5em 0; }
+    dl { margin: 14px 0; }
+    .signals, .record { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 8px 22px; }
+    dt { font-style: italic; color: var(--oxblood); }
     dd { margin: 0; }
-    .signals { grid-template-columns: 28px minmax(0, 1fr); font-size: 18px; }
-    .refs { margin: 23px 0 0; overflow-wrap: anywhere; }
+    .signals { grid-template-columns: 28px minmax(0, 1fr); }
+    .refs { margin: 14px 0 0; overflow-wrap: anywhere; }
     footer { border-top: 1px solid var(--ink); padding: 15px 0 32px; color: var(--stone); }
     footer p { max-width: 100%; }
     .skip { position: absolute; left: -9999px; }
     .skip:focus { left: 16px; top: 12px; padding: 8px; background: var(--cream); }
     @media (max-width: 600px) {
       .shell { padding: 0 22px; }
-      header { padding-top: 30px; }
-      body { font-size: 19px; }
-      .lead { font-size: 23px; }
-      h2 { font-size: 30px; }
+      header { padding-top: 20px; }
+      .mark { display: none; }
+      h2 { font-size: 26px; }
       .record { grid-template-columns: 1fr; gap: 4px; }
       .record dd + dt { margin-top: 13px; }
       .signals { gap: 12px 14px; }
@@ -229,8 +240,10 @@
       </button>
     </div>
     <header>
+      <div class="title-row"><div>
       <p class="label">Reading guide · October 13, 2026 revisions</p>
       <h1>State, identity,<br> and accountability.</h1>
+      </div><svg class="mark" viewBox="0 0 240 84" aria-hidden="true" fill="none" stroke="currentColor"><path class="fine" d="M133.3 42L133.2 42.6L133.1 43.2L132.8 43.8L132.5 44.4L132.1 45L131.5 45.5L130.9 46L130.2 46.5L129.4 46.9L128.5 47.4L127.6 47.7L126.7 48.1L125.6 48.3L124.5 48.6L123.4 48.8L122.3 48.9L121.2 49L120 49L118.8 49L117.7 48.9L116.6 48.8L115.5 48.6L114.4 48.3L113.4 48.1L112.4 47.7L111.5 47.4L110.6 46.9L109.8 46.5L109.1 46L108.5 45.5L107.9 45L107.5 44.4L107.2 43.8L106.9 43.2L106.8 42.6L106.7 42L106.8 41.4L106.9 40.8L107.2 40.2L107.5 39.6L107.9 39L108.5 38.5L109.1 38L109.8 37.5L110.6 37.1L111.5 36.6L112.4 36.3L113.3 35.9L114.4 35.7L115.5 35.4L116.6 35.2L117.7 35.1L118.8 35L120 35L121.2 35L122.3 35.1L123.4 35.2L124.5 35.4L125.6 35.7L126.6 35.9L127.6 36.3L128.5 36.6L129.4 37.1L130.2 37.5L130.9 38L131.5 38.5L132.1 39L132.5 39.6L132.8 40.2L133.1 40.8L133.2 41.4ZM142 42L142 43L141.7 44L141.3 45L140.7 46L140 46.9L139.1 47.8L138.1 48.7L136.9 49.5L135.6 50.2L134.2 50.9L132.6 51.5L131 52L129.3 52.5L127.5 52.9L125.7 53.2L123.8 53.4L121.9 53.6L120 53.6L118.1 53.6L116.2 53.4L114.3 53.2L112.5 52.9L110.7 52.5L109 52L107.4 51.5L105.8 50.9L104.4 50.2L103.1 49.5L101.9 48.7L100.9 47.8L100 46.9L99.3 46L98.7 45L98.3 44L98 43L98 42L98 41L98.3 40L98.7 39L99.3 38L100 37.1L100.9 36.2L101.9 35.3L103.1 34.5L104.4 33.8L105.8 33.1L107.4 32.5L109 32L110.7 31.5L112.5 31.1L114.3 30.8L116.2 30.6L118.1 30.4L120 30.4L121.9 30.4L123.8 30.6L125.7 30.8L127.5 31.1L129.3 31.5L131 32L132.6 32.5L134.2 33.1L135.6 33.8L136.9 34.5L138.1 35.3L139.1 36.2L140 37.1L140.7 38L141.3 39L141.7 40L142 41ZM150.8 42L150.7 43.4L150.3 44.8L149.7 46.2L148.9 47.5L147.9 48.8L146.7 50.1L145.2 51.3L143.6 52.4L141.8 53.5L139.8 54.4L137.7 55.3L135.4 56L133 56.7L130.5 57.2L128 57.6L125.3 58L122.7 58.1L120 58.2L117.3 58.1L114.7 58L112 57.6L109.5 57.2L107 56.7L104.6 56L102.3 55.3L100.2 54.4L98.2 53.5L96.4 52.4L94.8 51.3L93.3 50.1L92.1 48.8L91.1 47.5L90.3 46.2L89.7 44.8L89.3 43.4L89.2 42L89.3 40.6L89.7 39.2L90.3 37.8L91.1 36.5L92.1 35.2L93.3 33.9L94.8 32.7L96.4 31.6L98.2 30.5L100.2 29.6L102.3 28.7L104.6 28L107 27.3L109.5 26.8L112 26.4L114.7 26L117.3 25.9L120 25.8L122.7 25.9L125.3 26L128 26.4L130.5 26.8L133 27.3L135.4 28L137.7 28.7L139.8 29.6L141.8 30.5L143.6 31.6L145.2 32.7L146.7 33.9L147.9 35.2L148.9 36.5L149.7 37.8L150.3 39.2L150.7 40.6ZM159.5 42L159.4 43.8L158.9 45.6L158.2 47.4L157.1 49.1L155.8 50.8L154.2 52.4L152.4 53.9L150.3 55.4L147.9 56.7L145.4 57.9L142.7 59L139.8 60L136.7 60.9L133.5 61.5L130.2 62.1L126.9 62.5L123.4 62.7L120 62.8L116.6 62.7L113.1 62.5L109.8 62.1L106.5 61.5L103.3 60.9L100.2 60L97.3 59L94.6 57.9L92.1 56.7L89.7 55.4L87.6 53.9L85.8 52.4L84.2 50.8L82.9 49.1L81.8 47.4L81.1 45.6L80.6 43.8L80.5 42L80.6 40.2L81.1 38.4L81.8 36.6L82.9 34.9L84.2 33.2L85.8 31.6L87.6 30.1L89.7 28.6L92.1 27.3L94.6 26.1L97.3 25L100.2 24L103.3 23.1L106.5 22.5L109.8 21.9L113.1 21.5L116.6 21.3L120 21.2L123.4 21.3L126.9 21.5L130.2 21.9L133.5 22.5L136.7 23.1L139.8 24L142.7 25L145.4 26.1L147.9 27.3L150.3 28.6L152.4 30.1L154.2 31.6L155.8 33.2L157.1 34.9L158.2 36.6L158.9 38.4L159.4 40.2ZM177 42L176.8 44.6L176.1 47.2L175.1 49.8L173.6 52.3L171.7 54.7L169.4 57L166.7 59.2L163.7 61.3L160.3 63.2L156.6 65L152.7 66.6L148.5 68L144.1 69.2L139.5 70.2L134.8 71L129.9 71.5L125 71.9L120 72L115 71.9L110.1 71.5L105.2 71L100.5 70.2L95.9 69.2L91.5 68L87.3 66.6L83.4 65L79.7 63.2L76.3 61.3L73.3 59.2L70.6 57L68.3 54.7L66.4 52.3L64.9 49.8L63.9 47.2L63.2 44.6L63 42L63.2 39.4L63.9 36.8L64.9 34.2L66.4 31.7L68.3 29.3L70.6 27L73.3 24.8L76.3 22.7L79.7 20.8L83.4 19L87.3 17.4L91.5 16L95.9 14.8L100.5 13.8L105.2 13L110.1 12.5L115 12.1L120 12L125 12L129.9 12.2L134.9 12.4L139.9 12.5L144.9 12.6L150 12.8L155 13.2L159.7 14.3L163.9 16.1L167.4 18.7L170 21.8L171.9 25.1L173.4 28.3L174.6 31.3L175.6 34L176.4 36.7L176.9 39.4ZM185.7 42L185.5 45L184.7 48L183.5 51L181.8 53.8L179.6 56.6L176.9 59.3L173.9 61.8L170.4 64.2L166.5 66.5L162.3 68.5L157.7 70.3L152.9 72L147.8 73.4L142.5 74.5L137 75.4L131.4 76.1L125.7 76.5L120 76.6L114.3 76.5L108.6 76.1L103 75.4L97.5 74.5L92.2 73.4L87.1 72L82.3 70.3L77.7 68.5L73.5 66.5L69.6 64.2L66.1 61.8L63.1 59.3L60.4 56.6L58.2 53.8L56.5 51L55.3 48L54.5 45L54.3 42L54.5 39L55.3 36L56.5 33L58.2 30.2L60.4 27.4L63.1 24.7L66.1 22.2L69.6 19.8L73.5 17.5L77.7 15.5L82.3 13.7L87.1 12L92.2 10.6L97.5 9.5L103 8.6L108.6 7.9L114.3 7.5L120 7.4L125.7 7.4L131.5 7.6L137.2 7.8L142.9 8L148.7 8.1L154.5 8.3L160.3 8.8L165.8 10L170.7 12.2L174.6 15.1L177.7 18.7L179.9 22.5L181.6 26.2L183 29.6L184.1 32.8L185 35.9L185.6 39ZM194.5 42L194.2 45.4L193.3 48.8L191.9 52.1L190 55.4L187.5 58.6L184.5 61.6L181 64.5L177.1 67.2L172.7 69.7L167.9 72L162.7 74.1L157.2 75.9L151.5 77.5L145.5 78.8L139.3 79.9L132.9 80.6L126.5 81.1L120 81.2L113.5 81.1L107.1 80.6L100.7 79.9L94.5 78.8L88.5 77.5L82.8 75.9L77.3 74.1L72.1 72L67.3 69.7L62.9 67.2L59 64.5L55.5 61.6L52.5 58.6L50 55.4L48.1 52.1L46.7 48.8L45.8 45.4L45.5 42L45.8 38.6L46.7 35.2L48.1 31.9L50 28.6L52.5 25.4L55.5 22.4L59 19.5L62.9 16.8L67.3 14.3L72.1 12L77.3 9.9L82.8 8.1L88.5 6.5L94.5 5.2L100.7 4.1L107.1 3.4L113.5 2.9L120 2.7L126.5 2.8L133 3L139.5 3.3L146 3.5L152.5 3.6L159.1 3.8L165.7 4.4L171.9 5.8L177.4 8.2L181.9 11.6L185.3 15.6L187.9 19.9L189.8 24.1L191.3 28L192.6 31.6L193.7 35.1L194.3 38.6Z"/><path class="bold" d="M168.3 42L168.1 44.2L167.5 46.4L166.6 48.6L165.3 50.7L163.7 52.7L161.8 54.7L159.5 56.6L157 58.3L154.1 60L151 61.5L147.7 62.8L144.1 64L140.4 65L136.5 65.9L132.5 66.5L128.4 67L124.2 67.3L120 67.4L115.8 67.3L111.6 67L107.5 66.5L103.5 65.9L99.6 65L95.9 64L92.3 62.8L89 61.5L85.9 60L83 58.3L80.5 56.6L78.2 54.7L76.3 52.7L74.7 50.7L73.4 48.6L72.5 46.4L71.9 44.2L71.7 42L71.9 39.8L72.5 37.6L73.4 35.4L74.7 33.3L76.3 31.3L78.2 29.3L80.5 27.4L83 25.7L85.9 24L89 22.5L92.3 21.2L95.9 20L99.6 19L103.5 18.1L107.5 17.5L111.6 17L115.8 16.7L120 16.6L124.2 16.6L128.4 16.7L132.6 16.9L136.8 17L141.1 17.1L145.4 17.3L149.6 17.6L153.6 18.5L157.2 20.1L160.1 22.3L162.3 24.9L164 27.7L165.2 30.4L166.2 32.9L167.1 35.3L167.7 37.5L168.2 39.8Z"/><path class="fill" d="M124 42L122 45.5L118 45.5L116 42L118 38.5L122 38.5Z"/></svg></div>
       <p class="lead">Four papers on making long-running AI agent work inspectable across sessions, changing runtimes, and separately controlled systems.</p>
       <p>The papers connect runtime state estimation, continuity of identity, and attributable action. Each has its own evidence and open questions. The suggested reading order below starts with the concrete instrument audit, then widens to the framework, identity, and federated accountability.</p>
       <nav aria-label="Guide sections"><a href="#signals">Read the signals</a><a href="#flat">Instrument audit</a><a href="#unitares">Framework</a><a href="#trajectory">Identity</a><a href="#accountability">Accountability</a></nav>
