@@ -9,6 +9,11 @@
   <meta property="og:description" content="Five client modes, one MCP server, and 1,377 local session transcripts: from 13x per-tool catalog duplication to 0-for-114 silent dead-lettering.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://cirwel.github.io/mcp-last-mile.html">
+  <meta property="og:image" content="https://cirwel.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kenny Wang, independent researcher. A line drifts out of a band of engraved strands.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://cirwel.github.io/mcp-last-mile.html">
   <link rel="icon" href="assets/favicon-hex.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
@@ -121,51 +126,57 @@
 
     * { box-sizing: border-box; }
     html { scroll-padding-top: 2rem; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font: 20px/1.55 var(--serif); }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 18px/1.5 var(--serif); }
     a { color: var(--oxblood); text-decoration-thickness: 1px; text-underline-offset: .2em; }
     a:hover { text-decoration-thickness: 2px; }
     :focus-visible { outline: 2px solid var(--oxblood); outline-offset: 5px; }
-    code { font: 0.82em/1.4 var(--mono); }
-    .shell { max-width: 980px; margin: auto; padding: 0 48px; }
+    code { font: 0.82em/1.4 var(--mono); overflow-wrap: anywhere; }
+    .shell { max-width: 860px; margin: auto; padding: 0 40px; }
     .masthead { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink); padding: 18px 0; }
-    .masthead, .label, .refs, nav, footer { font: 11px/1.7 var(--mono); }
+    .masthead, .label, .refs, nav, footer { font: 16px/1.5 var(--serif); }
     .masthead a { text-decoration: none; color: var(--ink); }
-    #impression { display: none; align-items: center; gap: 0.42em; color: var(--stone); background: transparent; border: 0; padding: 8px 0 8px 12px; cursor: pointer; font: 11px/1 var(--mono); min-height: 44px; }
+    #impression { display: none; align-items: center; gap: 0.42em; color: var(--stone); background: transparent; border: 0; padding: 8px 0 8px 12px; cursor: pointer; font: 16px/1.4 var(--serif); min-height: 44px; }
     .js #impression { display: inline-flex; }
     #impression:hover { color: var(--oxblood); }
-    #impression [data-impression-state] { min-width: 4.2ch; text-align: left; }
-    header { padding: 46px 0 30px; }
-    .label { color: var(--stone); text-transform: uppercase; letter-spacing: .07em; }
-    h1 { font: 400 clamp(44px, 6.4vw, 74px)/1.05 var(--display); letter-spacing: -.03em; margin: 20px 0 26px; }
-    .lead { font-size: 25px; line-height: 1.38; max-width: 58ch; }
-    p, li { max-width: 68ch; }
+    #impression [data-impression-state] { min-width: 2.6em; text-align: left; }
+    header { padding: 26px 0 20px; }
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+    .mark { flex: none; width: 240px; height: 84px; color: var(--oxblood); }
+    .mark path { vector-effect: non-scaling-stroke; }
+    .fine { stroke-width: .6; opacity: .75; }
+    .dash { stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .bold { stroke-width: 1.4; }
+    .fill { fill: currentColor; }
+    .label { color: var(--stone); font-style: italic; margin: 0; }
+    h1 { font: 400 clamp(34px, 4.6vw, 48px)/1.1 var(--display); letter-spacing: -.03em; margin: 6px 0 14px; }
+    .lead { font-size: 20px; line-height: 1.4; }
+    p, li { max-width: 74ch; overflow-wrap: break-word; }
     p { margin: 1em 0; }
     ol, ul { margin: 1.1em 0; padding-left: 1.35em; }
     li { margin: 0.65em 0; }
     li strong { font-weight: 600; }
     nav { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-top: 18px; }
-    section { padding: 28px 0 32px; border-top: 1px solid var(--sepia); }
-    .section-head { margin-bottom: 18px; }
-    h2 { font: 400 34px/1.2 var(--display); letter-spacing: -.02em; margin: 8px 0 0; }
+    section { padding: 18px 0 20px; border-top: 1px solid var(--sepia); }
+    .section-head { margin-bottom: 10px; }
+    h2 { font: 400 28px/1.2 var(--display); letter-spacing: -.02em; margin: 2px 0 0; }
     .table-wrap { overflow-x: auto; margin: 24px 0 26px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-    table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.45; min-width: 640px; }
+    table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.42; min-width: 640px; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    th { text-align: left; font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--stone); padding: 11px 14px 10px 0; border-bottom: 1px solid var(--sepia); vertical-align: bottom; }
+    th { text-align: left; font: italic 400 16px/1.3 var(--serif); color: var(--stone); padding: 11px 14px 10px 0; border-bottom: 1px solid var(--sepia); vertical-align: bottom; }
     td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--sepia); vertical-align: top; }
     tr:last-child td { border-bottom: 0; }
     th:last-child, td:last-child { padding-right: 0; }
-    .num { font: 12px/1.55 var(--mono); white-space: nowrap; }
-    .refs { margin: 22px 0 0; overflow-wrap: anywhere; }
+    .num { font: 13px/1.6 var(--mono); white-space: nowrap; }
+    .refs { margin: 14px 0 0; overflow-wrap: anywhere; }
     footer { border-top: 1px solid var(--ink); padding: 15px 0 32px; color: var(--stone); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
     footer p { max-width: 100%; margin: 0; }
     .skip { position: absolute; left: -9999px; }
     .skip:focus { left: 16px; top: 12px; padding: 8px; background: var(--cream); }
     @media (max-width: 600px) {
       .shell { padding: 0 22px; }
-      header { padding-top: 30px; }
-      body { font-size: 19px; }
-      .lead { font-size: 22px; }
-      h2 { font-size: 29px; }
+      header { padding-top: 20px; }
+      .mark { display: none; }
+      h2 { font-size: 26px; }
     }
     @media print {
       :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { --cream: #fff; --ink: #1A1612; --oxblood: #7A1F1F; --stone: #5C544A; --sepia: #C9C0AE; color-scheme: light; }
@@ -198,8 +209,10 @@
       </button>
     </div>
     <header>
+      <div class="title-row"><div>
       <p class="label">Field audit · November 28, 2026</p>
       <h1>Valid MCP on the wire,<br> missing in the prompt.</h1>
+      </div><svg class="mark" viewBox="0 0 240 84" aria-hidden="true" fill="none" stroke="currentColor"><path class="fine" d="M64 19.6L68.7 19.7L73.3 20.1L78 20.7L82.7 21.6L87.3 22.6L92 23.9L96.7 25.3L101.3 26.9L106 28.6L110.7 30.4L115.3 32.3L120 34.2L124.7 32.3L129.3 30.4L134 28.6L138.7 26.9L143.3 25.3L148 23.9L152.7 22.6L157.3 21.6L162 20.7L166.7 20.1L171.3 19.7L176 19.6M64 22.8L68.7 22.9L73.3 23.2L78 23.7L82.7 24.5L87.3 25.4L92 26.5L96.7 27.7L101.3 29L106 30.5L110.7 32L115.3 33.7L120 35.3L124.7 33.7L129.3 32L134 30.5L138.7 29L143.3 27.7L148 26.5L152.7 25.4L157.3 24.5L162 23.7L166.7 23.2L171.3 22.9L176 22.8M64 26L68.7 26.1L73.3 26.4L78 26.8L82.7 27.4L87.3 28.1L92 29L96.7 30.1L101.3 31.2L106 32.4L110.7 33.7L115.3 35L120 36.4L124.7 35L129.3 33.7L134 32.4L138.7 31.2L143.3 30.1L148 29L152.7 28.1L157.3 27.4L162 26.8L166.7 26.4L171.3 26.1L176 26M64 29.2L68.7 29.3L73.3 29.5L78 29.8L82.7 30.3L87.3 30.9L92 31.6L96.7 32.5L101.3 33.4L106 34.3L110.7 35.4L115.3 36.4L120 37.5L124.7 36.4L129.3 35.4L134 34.3L138.7 33.4L143.3 32.5L148 31.6L152.7 30.9L157.3 30.3L162 29.8L166.7 29.5L171.3 29.3L176 29.2M64 32.4L68.7 32.5L73.3 32.6L78 32.9L82.7 33.2L87.3 33.7L92 34.2L96.7 34.8L101.3 35.5L106 36.3L110.7 37L115.3 37.8L120 38.6L124.7 37.8L129.3 37L134 36.3L138.7 35.5L143.3 34.8L148 34.2L152.7 33.7L157.3 33.2L162 32.9L166.7 32.6L171.3 32.5L176 32.4M64 35.6L68.7 35.6L73.3 35.7L78 35.9L82.7 36.2L87.3 36.5L92 36.8L96.7 37.2L101.3 37.7L106 38.2L110.7 38.7L115.3 39.2L120 39.8L124.7 39.2L129.3 38.7L134 38.2L138.7 37.7L143.3 37.2L148 36.8L152.7 36.5L157.3 36.2L162 35.9L166.7 35.7L171.3 35.6L176 35.6M64 38.8L68.7 38.8L73.3 38.9L78 39L82.7 39.1L87.3 39.2L92 39.4L96.7 39.6L101.3 39.8L106 40.1L110.7 40.3L115.3 40.6L120 40.9L124.7 40.6L129.3 40.3L134 40.1L138.7 39.8L143.3 39.6L148 39.4L152.7 39.2L157.3 39.1L162 39L166.7 38.9L171.3 38.8L176 38.8M64 42L68.7 42L73.3 42L78 42L82.7 42L87.3 42L92 42L96.7 42L101.3 42L106 42L110.7 42L115.3 42L120 42L124.7 42L129.3 42L134 42L138.7 42L143.3 42L148 42L152.7 42L157.3 42L162 42L166.7 42L171.3 42L176 42M64 45.2L68.7 45.2L73.3 45.1L78 45L82.7 44.9L87.3 44.8L92 44.6L96.7 44.4L101.3 44.2L106 43.9L110.7 43.7L115.3 43.4L120 43.1L124.7 43.4L129.3 43.7L134 43.9L138.7 44.2L143.3 44.4L148 44.6L152.7 44.8L157.3 44.9L162 45L166.7 45.1L171.3 45.2L176 45.2M64 48.4L68.7 48.4L73.3 48.3L78 48.1L82.7 47.8L87.3 47.5L92 47.2L96.7 46.8L101.3 46.3L106 45.8L110.7 45.3L115.3 44.8L120 44.2L124.7 44.8L129.3 45.3L134 45.8L138.7 46.3L143.3 46.8L148 47.2L152.7 47.5L157.3 47.8L162 48.1L166.7 48.3L171.3 48.4L176 48.4M64 51.6L68.7 51.5L73.3 51.4L78 51.1L82.7 50.8L87.3 50.3L92 49.8L96.7 49.2L101.3 48.5L106 47.7L110.7 47L115.3 46.2L120 45.4L124.7 46.2L129.3 47L134 47.7L138.7 48.5L143.3 49.2L148 49.8L152.7 50.3L157.3 50.8L162 51.1L166.7 51.4L171.3 51.5L176 51.6M64 54.8L68.7 54.7L73.3 54.5L78 54.2L82.7 53.7L87.3 53.1L92 52.4L96.7 51.5L101.3 50.6L106 49.7L110.7 48.6L115.3 47.6L120 46.5L124.7 47.6L129.3 48.6L134 49.7L138.7 50.6L143.3 51.5L148 52.4L152.7 53.1L157.3 53.7L162 54.2L166.7 54.5L171.3 54.7L176 54.8M64 58L68.7 57.9L73.3 57.6L78 57.2L82.7 56.6L87.3 55.9L92 55L96.7 53.9L101.3 52.8L106 51.6L110.7 50.3L115.3 49L120 47.6L124.7 49L129.3 50.3L134 51.6L138.7 52.8L143.3 53.9L148 55L152.7 55.9L157.3 56.6L162 57.2L166.7 57.6L171.3 57.9L176 58M64 61.2L68.7 61.1L73.3 60.8L78 60.3L82.7 59.5L87.3 58.6L92 57.5L96.7 56.3L101.3 55L106 53.5L110.7 52L115.3 50.3L120 48.7L124.7 50.3L129.3 52L134 53.5L138.7 55L143.3 56.3L148 57.5L152.7 58.6L157.3 59.5L162 60.3L166.7 60.8L171.3 61.1L176 61.2M64 64.4L68.7 64.3L73.3 63.9L78 63.3L82.7 62.4L87.3 61.4L92 60.1L96.7 58.7L101.3 57.1L106 55.4L110.7 53.6L115.3 51.7L120 49.8L124.7 51.7L129.3 53.6L134 55.4L138.7 57.1L143.3 58.7L148 60.1L152.7 61.4L157.3 62.4L162 63.3L166.7 63.9L171.3 64.3L176 64.4M206 34.3L206.9 34.6L207.6 35.3L208.1 36.1L208.6 36.8L209.2 37.1L210 37.2L211 37.3L212 37.6L212.6 38.2L212.8 39.1L212.6 40L212.2 40.9L211.8 41.7L211.8 42.3L212.2 43.1L212.6 44L212.8 44.9L212.6 45.8L212 46.4L211 46.7L210 46.8L209.2 46.9L208.6 47.2L208.1 47.9L207.6 48.7L206.9 49.4L206 49.7L205.1 49.4L204.4 48.7L203.9 47.9L203.4 47.2L202.8 46.9L202 46.8L201 46.7L200 46.4L199.4 45.8L199.2 44.9L199.4 44L199.8 43.1L200.2 42.3L200.2 41.7L199.8 40.9L199.4 40L199.2 39.1L199.4 38.2L200 37.6L201 37.3L202 37.2L202.8 37.1L203.4 36.8L203.9 36.1L204.4 35.3L205.1 34.6ZM206 31.5L207.1 32.2L208.1 33.3L208.8 34.3L209.6 34.9L210.6 35L211.9 35L213.3 35.1L214.4 35.7L215.1 36.8L215.1 38.1L214.6 39.4L214.1 40.6L214 41.5L214.3 42.5L215 43.6L215.6 44.9L215.7 46.2L215.1 47.2L213.9 47.9L212.5 48.2L211.3 48.3L210.4 48.7L209.7 49.4L209.1 50.6L208.3 51.7L207.2 52.5L206 52.5L204.9 51.8L203.9 50.7L203.2 49.7L202.4 49.1L201.4 49L200.1 49L198.7 48.9L197.6 48.3L196.9 47.2L196.9 45.9L197.4 44.6L197.9 43.4L198 42.5L197.7 41.5L197 40.4L196.4 39.1L196.3 37.8L196.9 36.8L198.1 36.1L199.5 35.8L200.7 35.7L201.6 35.3L202.3 34.6L202.9 33.4L203.7 32.3L204.8 31.5ZM206 29L207.4 30.1L208.5 31.4L209.5 32.4L210.6 32.7L212.1 32.7L213.9 32.6L215.6 32.9L216.8 33.9L217.2 35.5L217 37.3L216.4 38.9L216.1 40.2L216.3 41.4L217.2 42.7L218.1 44.1L218.7 45.8L218.4 47.3L217.2 48.5L215.6 49.1L213.9 49.4L212.6 49.8L211.7 50.7L211 52L210.2 53.6L209.1 54.9L207.6 55.4L206 55L204.6 53.9L203.5 52.6L202.5 51.6L201.4 51.3L199.9 51.3L198.1 51.4L196.4 51.1L195.2 50.1L194.8 48.5L195 46.7L195.6 45.1L195.9 43.8L195.7 42.6L194.8 41.3L193.9 39.9L193.3 38.2L193.6 36.7L194.8 35.5L196.4 34.9L198.1 34.6L199.4 34.2L200.3 33.3L201 32L201.8 30.4L202.9 29.1L204.4 28.6ZM206 26.9L207.6 28.4L208.9 29.7L210.2 30.3L211.9 30.3L213.9 30L216.1 30L217.9 30.8L218.9 32.4L219.1 34.5L218.6 36.6L218.1 38.4L218.2 39.8L219.1 41.2L220.4 42.8L221.5 44.7L221.7 46.7L220.8 48.4L219.1 49.5L217 50.2L215.2 50.7L214 51.5L213.2 53L212.5 54.9L211.4 56.8L209.8 57.9L207.9 58L206 57.1L204.4 55.6L203.1 54.3L201.8 53.7L200.1 53.7L198.1 54L195.9 54L194.1 53.2L193.1 51.6L192.9 49.5L193.4 47.4L193.9 45.6L193.8 44.2L192.9 42.8L191.6 41.2L190.5 39.3L190.3 37.3L191.2 35.6L192.9 34.5L195 33.8L196.8 33.3L198 32.5L198.8 31L199.5 29.1L200.6 27.2L202.2 26.1L204.1 26ZM206 25.2L207.8 26.8L209.4 27.8L211.1 27.9L213.3 27.4L215.8 27L218.3 27.4L220 28.8L220.7 31L220.6 33.6L220.1 35.9L220 37.8L220.8 39.4L222.3 41.1L223.9 43L224.8 45.3L224.5 47.5L222.9 49.3L220.6 50.4L218.3 51.2L216.6 52L215.6 53.5L215 55.6L214 58L212.5 59.9L210.4 60.7L208.1 60.2L206 58.8L204.2 57.2L202.6 56.2L200.9 56.1L198.7 56.6L196.2 57L193.7 56.6L192 55.2L191.3 53L191.4 50.4L191.9 48.1L192 46.2L191.2 44.6L189.7 42.9L188.1 41L187.2 38.7L187.5 36.5L189.1 34.7L191.4 33.6L193.7 32.8L195.4 32L196.4 30.5L197 28.4L198 26L199.5 24.1L201.6 23.3L203.9 23.8ZM206 23.7L208 25.1L209.9 25.5L212.2 25.1L214.9 24.3L217.8 24L220.3 25L221.8 27.1L222.2 30L221.8 32.9L221.6 35.3L222.2 37.2L223.8 38.9L225.8 40.8L227.5 43.3L227.9 45.9L226.8 48.2L224.5 50L221.8 51.1L219.6 52.2L218.3 53.6L217.6 55.8L216.9 58.6L215.7 61.2L213.6 62.9L211 63.1L208.3 62L206 60.3L204 58.9L202.1 58.5L199.8 58.9L197.1 59.7L194.2 60L191.7 59L190.2 56.9L189.8 54L190.2 51.1L190.4 48.7L189.8 46.8L188.2 45.1L186.2 43.2L184.5 40.7L184.1 38.1L185.2 35.8L187.5 34L190.2 32.9L192.4 31.8L193.7 30.4L194.4 28.2L195.1 25.4L196.3 22.8L198.4 21.1L201 20.9L203.7 22ZM206 22.3L208.2 23.1L210.5 22.8L213.4 21.7L216.6 20.9L219.7 21.1L222.1 22.9L223.2 25.8L223.3 29.1L223.1 32.2L223.4 34.5L224.9 36.3L227.2 38.3L229.6 40.6L230.9 43.5L230.6 46.3L228.6 48.8L225.8 50.5L223.1 51.8L221.2 53.3L220.3 55.5L219.9 58.5L219 61.8L217.2 64.3L214.5 65.5L211.4 65L208.5 63.4L206 61.7L203.8 60.9L201.5 61.2L198.6 62.3L195.4 63.1L192.3 62.9L189.9 61.1L188.8 58.2L188.7 54.9L188.9 51.8L188.6 49.5L187.1 47.7L184.8 45.7L182.4 43.4L181.1 40.5L181.4 37.7L183.4 35.2L186.2 33.5L188.9 32.2L190.8 30.7L191.7 28.5L192.1 25.5L193 22.2L194.8 19.7L197.5 18.5L200.6 19L203.5 20.6ZM206 20.7L208.5 20.7L211.3 19.5L214.7 18.1L218.3 17.5L221.4 18.5L223.4 21.2L224.2 24.8L224.2 28.4L224.5 31.3L225.7 33.5L228.1 35.4L231.1 37.6L233.4 40.4L234 43.6L232.7 46.7L230 49.2L226.9 51L224.5 52.7L223.2 54.8L222.8 57.9L222.4 61.5L221.1 64.9L218.6 67.1L215.3 67.5L211.8 66.3L208.6 64.6L206 63.3L203.5 63.3L200.7 64.5L197.3 65.9L193.7 66.5L190.6 65.5L188.6 62.8L187.8 59.2L187.8 55.6L187.5 52.7L186.3 50.5L183.9 48.6L180.9 46.4L178.6 43.6L178 40.4L179.3 37.3L182 34.8L185.1 33L187.5 31.3L188.8 29.2L189.2 26.1L189.6 22.5L190.9 19.1L193.4 16.9L196.7 16.5L200.2 17.7L203.4 19.4Z"/><path class="dash" d="M67 42L50.5 70.6L17.5 70.6L1 42L17.5 13.4L50.5 13.4Z"/><path class="bold" d="M239 42L222.5 70.6L189.5 70.6L173 42L189.5 13.4L222.5 13.4Z"/><path class="fill" d="M211 42L208.5 46.3L203.5 46.3L201 42L203.5 37.7L208.5 37.7Z"/></svg></div>
       <p class="lead">What an MCP server or plugin declares in its handshake is not what reaches the model. Combining captured client probes, source inspection, and 1,377 local session transcripts across five client modes shows prompt assembly silently dropping, repeating, or dead-lettering instructions and skills that look healthy on the wire.</p>
       <p>The Model Context Protocol gives <code>InitializeResult</code> an <code>instructions</code> field so a server can tell the model how its tools fit together before the first call. Server authors write those instructions once, verify the JSON-RPC handshake, and assume compliant clients deliver them. Auditing Claude Code, OpenAI Codex, Google Gemini CLI, and Google Antigravity against the same MCP server (<a href="https://github.com/CIRWEL/unitares">UNITARES</a>, which returns a 1,394-character <code>instructions</code> block and 13 progressive tools) and installed plugins—using captured request traces and source inspection for Codex and Gemini CLI alongside 953 Claude Code and 424 Antigravity session transcripts—showed five different prompt realities, from 13× per-tool duplication to 0-for-114 silent dead-lettering.</p>
       <nav aria-label="Note sections">

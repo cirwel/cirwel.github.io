@@ -80,6 +80,8 @@ leg fires on both. A checker nobody has watched fail is not evidence.
   EB Garamond and JetBrains Mono are used under the SIL Open Font License 1.1;
   the copyright notices and license text are in `fonts/OFL.txt`.
 - `assets/` — brand marks, copied from `cirwel-site/public`.
+  `og.png` is the link preview (1200×630) for all three pages: the index nameplate and drift
+  drawing on the dark palette. Redraw it if either changes.
 - `scripts/check-index.py` — the deposit check above. Standard library + curl,
   no dependencies.
 
